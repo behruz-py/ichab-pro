@@ -49,18 +49,18 @@ export function ProductCard({
 
         <div className="flex items-center justify-between gap-3 mb-3 min-w-0">
           {product.sku ? (
-            <span className="font-mono text-[12px] font-bold px-2 py-0.5 rounded-md shrink-0" style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>
+            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md shrink-0" style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>
               {product.sku}
             </span>
           ) : <span />}
           {product.category_name && (
-            <span className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--content-muted)" }}>
+            <span className="min-w-0 truncate text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--content-muted)" }}>
               {product.category_name}
             </span>
           )}
         </div>
 
-        <h3 className="font-display font-semibold leading-snug first-letter:uppercase mb-2" style={{ fontSize: "clamp(16px,1.2vw,19px)", color: "var(--content)" }}>
+        <h3 className="type-h4 first-letter:uppercase mb-2" style={{ color: "var(--content)" }}>
           {product.name}
         </h3>
         {product.short_description && (

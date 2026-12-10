@@ -48,7 +48,7 @@ export default async function DivisionsPage({ params: { locale } }: Props) {
           style={{ background: "linear-gradient(90deg,transparent,rgba(var(--accent-rgb),0.28) 50%,transparent)" }}
         />
 
-        <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
@@ -57,7 +57,7 @@ export default async function DivisionsPage({ params: { locale } }: Props) {
                 </span>
                 {/* Pulsing green dot */}
                 <span
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-bold font-mono"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold font-mono"
                   style={{
                     background: "rgba(34,197,94,0.08)",
                     border: "1px solid rgba(34,197,94,0.25)",
@@ -70,12 +70,12 @@ export default async function DivisionsPage({ params: { locale } }: Props) {
               </div>
 
               <h1
-                className="font-display font-bold text-content leading-tight mb-4"
-                style={{ fontSize: "clamp(36px, 5vw, 60px)" }}
+                className="type-h1 text-content mb-4"
+
               >
                 {t("title")}
               </h1>
-              <p className="max-w-xl" style={{ fontSize: "18px", color: "var(--content-secondary)", lineHeight: "1.65" }}>
+              <p className="type-lead max-w-xl" style={{ color: "var(--content-secondary)", lineHeight: "1.65" }}>
                 {t("subtitle")}
               </p>
             </div>
@@ -104,7 +104,7 @@ export default async function DivisionsPage({ params: { locale } }: Props) {
       </div>
 
       {/* ── Lab card grid ── */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-14">
         {divisions.length === 0 ? (
           <div className="text-center py-24" style={{ color: "var(--content-muted)" }}>
             <Settings size={48} strokeWidth={1.5} className="mx-auto mb-4 opacity-30" />

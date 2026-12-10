@@ -50,8 +50,8 @@ export async function Footer() {
 
   const NavLink = ({ k, path }: { k: string; path: string }) => (
     <li>
-      <Link href={`/${locale}${path}`} className="group inline-flex items-center gap-2 text-sm transition-colors duration-200" style={{ color: "var(--content-secondary)" }}>
-        <span className="w-1.5 h-1.5 rounded-full opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" style={{ background: "var(--accent)" }} />
+      <Link href={`/${locale}${path}`} className="group relative inline-flex items-center text-sm transition-colors duration-200" style={{ color: "var(--content-secondary)" }}>
+        <span className="absolute -left-3.5 w-1.5 h-1.5 rounded-full opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" style={{ background: "var(--accent)" }} />
         <span className="group-hover:text-[var(--accent-secondary)] transition-colors">{tNav(k)}</span>
       </Link>
     </li>
@@ -66,7 +66,7 @@ export async function Footer() {
         <div className="w-full h-full rounded-full bg-blue-700 blur-[120px] opacity-[0.05]" />
       </div>
 
-      <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="relative z-10 max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12">
 
           {/* Brand + CTA */}
@@ -75,7 +75,7 @@ export async function Footer() {
               <LogoBadge size={40} />
               <div className="flex flex-col leading-none gap-1">
                 <span className="font-display font-bold text-lg text-content group-hover:text-[var(--accent-secondary)] transition-colors">{BRAND_NAME[locale] ?? BRAND_NAME.uz}</span>
-                <span className="text-[11px] text-content-muted font-medium uppercase tracking-[0.12em]">Sanoat avtomatizatsiyasi</span>
+                <span className="text-xs text-content-muted font-medium uppercase tracking-[0.12em]">Sanoat avtomatizatsiyasi</span>
               </div>
             </Link>
             <p className="text-sm leading-relaxed max-w-xs" style={{ color: "var(--content-secondary)" }}>{tFooter("description")}</p>

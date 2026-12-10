@@ -88,22 +88,22 @@ export function DivisionsPreview({ index, divisions, locale, title, subtitle, vi
   const lab = LAB[locale] ?? LAB.uz;
 
   return (
-    <section className="relative py-24 sm:py-32 overflow-hidden">
+    <section className="relative section overflow-hidden">
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[520px] rounded-full"
           style={{ background: "radial-gradient(ellipse, rgba(var(--accent-rgb),0.10) 0%, transparent 70%)", filter: "blur(50px)" }} />
       </div>
 
-      <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-site mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
         <div className="grid lg:grid-cols-12 gap-8 mb-14">
           <motion.div className="lg:col-span-7" variants={fadeLeft} initial="hidden" whileInView="visible" viewport={VIEWPORT}>
             <SectionLabel index={index} label={EYEBROW[locale] ?? EYEBROW.uz} />
-            <h2 className="font-display font-bold leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(34px,4.2vw,64px)", color: "var(--content)" }}>{title}</h2>
+            <h2 className="type-h2" style={{ color: "var(--content)" }}>{title}</h2>
           </motion.div>
           <div className="lg:col-span-5 lg:self-end">
-            <p className="leading-relaxed" style={{ fontSize: 17, color: "var(--content-secondary)" }}>{subtitle}</p>
+            <p className="type-body" style={{ color: "var(--content-secondary)" }}>{subtitle}</p>
             <Link href={`/${locale}/divisions`} className="group inline-flex items-center gap-2 mt-5 text-sm font-semibold" style={{ color: "var(--accent)" }}>
               {viewAll} <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
@@ -206,7 +206,7 @@ export function DivisionsPreview({ index, divisions, locale, title, subtitle, vi
                   style={{ background: "var(--card-bg)", border: `1.5px solid rgba(${c},0.55)`, boxShadow: `0 0 14px rgba(${c},0.25)` }}>
                   <Avatar div={div} Icon={Icon} c={c} size={60} />
                   <div className="min-w-0 flex-1">
-                    <span className="font-mono text-[12px] font-bold" style={{ color: `rgb(${c})` }}>
+                    <span className="font-mono text-xs font-bold" style={{ color: `rgb(${c})` }}>
                       {lab} · {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3 className="font-display font-bold text-sm leading-snug first-letter:uppercase text-content">{div.name}</h3>

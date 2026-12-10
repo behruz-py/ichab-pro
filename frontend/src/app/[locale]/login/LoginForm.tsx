@@ -53,7 +53,7 @@ export function LoginForm({ locale, next, expired }: { locale: string; next: str
   const field = "w-full pl-11 pr-4 py-3 rounded-xl text-[15px] outline-none transition-shadow duration-200 focus:ring-2";
 
   return (
-    <div className="relative min-h-[70vh] flex items-center justify-center px-4 py-20">
+    <div className="relative overflow-hidden min-h-[70vh] flex items-center justify-center px-4 py-20">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] pointer-events-none"
         style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb),0.14) 0%, transparent 65%)" }} />
 

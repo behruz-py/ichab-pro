@@ -51,7 +51,7 @@ export default async function ServicesPage({ params: { locale } }: Props) {
           style={{ background: "linear-gradient(90deg,transparent,rgba(var(--accent-rgb),0.28) 50%,transparent)" }}
         />
 
-        <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] mb-5"
             style={{ color: "var(--accent)" }}
@@ -60,15 +60,15 @@ export default async function ServicesPage({ params: { locale } }: Props) {
           </span>
 
           <h1
-            className="font-display font-bold text-content mb-5 leading-tight title-sheen"
-            style={{ fontSize: "clamp(36px, 5vw, 64px)" }}
+            className="type-h1 text-content mb-5 title-sheen"
+
           >
             {t("title")}
           </h1>
 
           <p
-            className="max-w-2xl mx-auto mb-10"
-            style={{ fontSize: "18px", color: "var(--content-secondary)", lineHeight: "1.65" }}
+            className="type-lead max-w-2xl mx-auto mb-10"
+            style={{ color: "var(--content-secondary)", lineHeight: "1.65" }}
           >
             {t("subtitle")}
           </p>
@@ -102,7 +102,7 @@ export default async function ServicesPage({ params: { locale } }: Props) {
         </div>
       </div>
 
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <ServiceGroups services={services} locale={locale} />
       </div>
     </div>

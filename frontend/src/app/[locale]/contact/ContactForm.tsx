@@ -131,7 +131,7 @@ export function ContactForm({ locale, topics }: { locale: string; topics: string
             className="flex items-center justify-center w-20 h-20 rounded-full mb-8" style={{ background: "var(--hero-accent-gradient)", boxShadow: "0 20px 50px rgba(var(--warm-glow),0.4)" }}>
             <Check size={38} color="#fff" strokeWidth={2.5} />
           </motion.span>
-          <p className="font-display font-bold leading-tight" style={{ fontSize: "clamp(28px,3vw,44px)", color: "var(--content)" }}>{t("success")}</p>
+          <p className="type-h2" style={{ color: "var(--content)" }}>{t("success")}</p>
           <button type="button" onClick={() => { setForm(empty); setProduct(null); setStatus("idle"); }}
             className="mt-8 text-sm font-semibold transition-opacity hover:opacity-80" style={{ color: "var(--accent)" }}>
             {tr(AGAIN)}

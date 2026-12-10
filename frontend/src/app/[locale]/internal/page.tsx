@@ -48,11 +48,11 @@ export default async function InternalHomePage({ params: { locale } }: Props) {
   const t = (o: Loc) => o[locale] ?? o.uz;
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <StaffBar user={user} locale={locale} />
 
-      <h1 className="font-display font-bold text-content leading-tight" style={{ fontSize: "clamp(30px,4vw,48px)" }}>{t(TITLE)}</h1>
-      <p className="mt-3 max-w-2xl" style={{ color: "var(--content-secondary)", fontSize: 17 }}>{t(SUB)}</p>
+      <h1 className="type-h1 text-content">{t(TITLE)}</h1>
+      <p className="type-body mt-3 max-w-2xl" style={{ color: "var(--content-secondary)", }}>{t(SUB)}</p>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
         {ITEMS.map((it, i) => {

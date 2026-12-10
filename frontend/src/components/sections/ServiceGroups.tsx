@@ -96,7 +96,7 @@ export function ServiceGroups({ services, locale }: { services: Service[]; local
                 <h3 className="font-display font-bold leading-snug text-content" style={{ fontSize: 16.5 }}>
                   {g.title}
                 </h3>
-                <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-[12.5px] font-bold uppercase tracking-wide"
+                <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"
                   style={{ background: `rgba(${rgb},0.15)`, color: `rgb(${rgb})` }}>
                   {g.items.length} {tr(UNIT, locale)}
                 </span>

@@ -103,7 +103,7 @@ const BENTO_PATTERN = ["col-span-2 row-span-2", "col-span-1 row-span-1", "col-sp
 const bentoSpan = (i: number) => BENTO_PATTERN[i % BENTO_PATTERN.length];
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display font-bold text-content mb-6" style={{ fontSize: "clamp(22px,2.8vw,34px)" }}>{children}</h2>;
+  return <h2 className="type-h3 text-content mb-6">{children}</h2>;
 }
 
 function StatCard({ s, rgb, inView, i }: { s: DivisionStat; rgb: string; inView: boolean; i: number }) {
@@ -191,13 +191,13 @@ export function LabShowcase({ lab, locale, backLabel }: { lab: LabData; locale: 
         <div className="hero-scan-line" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(4,12,26,0.30) 0%, rgba(4,12,26,0.55) 50%, rgba(4,12,26,0.96) 100%)" }} />
 
-        <div className="absolute top-0 inset-x-0 px-4 sm:px-6 lg:px-8 pt-6 max-w-[1600px] mx-auto">
+        <div className="absolute top-0 inset-x-0 px-4 sm:px-6 lg:px-8 pt-6 max-w-site mx-auto">
           <Link href={`/${locale}/divisions`} className="inline-flex items-center gap-2 text-sm font-medium transition-all duration-200 hover:gap-3" style={{ color: "rgba(125,211,252,0.9)" }}>
             <ArrowLeft size={16} /> {backLabel}
           </Link>
         </div>
 
-        <div className="absolute bottom-0 inset-x-0 px-4 sm:px-6 lg:px-8 pb-9 max-w-[1600px] mx-auto">
+        <div className="absolute bottom-0 inset-x-0 px-4 sm:px-6 lg:px-8 pb-9 max-w-site mx-auto">
           <div className="flex items-end gap-5">
             {lab.logo && (
               <div className="w-16 h-16 rounded-2xl items-center justify-center flex-shrink-0 hidden sm:flex" style={{ background: "rgba(255,255,255,0.10)", border: "1px solid rgba(255,255,255,0.18)", backdropFilter: "blur(10px)" }}>
@@ -209,7 +209,7 @@ export function LabShowcase({ lab, locale, backLabel }: { lab: LabData; locale: 
                 <span className="w-1.5 h-1.5 rounded-full lab-active-dot" style={{ background: "#22C55E" }} />
                 <span className="font-mono text-[13px] font-bold tracking-widest" style={{ color: "#7dd3fc" }}>LABORATORIYA · AKTIV</span>
               </div>
-              <h1 className="font-display font-bold text-white leading-tight" style={{ fontSize: "clamp(26px, 4vw, 48px)", textShadow: "0 2px 20px rgba(0,0,0,0.6)" }}>{lab.name}</h1>
+              <h1 className="type-h2 text-white" style={{ textShadow: "0 2px 20px rgba(0,0,0,0.6)" }}>{lab.name}</h1>
             </div>
           </div>
         </div>
@@ -217,7 +217,7 @@ export function LabShowcase({ lab, locale, backLabel }: { lab: LabData; locale: 
 
       {/* ── Sticky sub-nav ── */}
       <div className="sticky top-[65px] z-30 -mt-px">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="glass-card rounded-2xl px-2 py-1.5 overflow-x-auto flex gap-1" style={{ boxShadow: "var(--card-shadow)" }}>
             {nav.map((n) => (
               <a key={n.id} href={`#${n.id}`} className="px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors"
@@ -229,7 +229,7 @@ export function LabShowcase({ lab, locale, backLabel }: { lab: LabData; locale: 
         </div>
       </div>
 
-      <div ref={contentRef} className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+      <div ref={contentRef} className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
         <SectionPathLine containerRef={contentRef} />
 
         {/* Stats */}
@@ -247,13 +247,13 @@ export function LabShowcase({ lab, locale, backLabel }: { lab: LabData; locale: 
             <div className="grid lg:grid-cols-[1fr_320px] gap-8 items-start">
               <div className="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden" style={{ boxShadow: "var(--card-shadow)" }}>
                 <Quote size={72} className="absolute -top-3 -left-1 pointer-events-none" style={{ color: "var(--accent)", opacity: 0.08 }} strokeWidth={1.5} />
-                <p className="relative font-display font-semibold leading-snug" style={{ fontSize: "clamp(18px,2.1vw,22px)", color: "var(--content)" }}>
+                <p className="type-h3 relative measure" style={{ color: "var(--content)" }}>
                   {lab.shortDescription}
                 </p>
                 {lab.fullDescription && (
                   <div className="relative mt-6 pt-6" style={{ borderTop: "1px solid var(--glass-border)" }}>
                     <p
-                      className="text-sm leading-[1.85] whitespace-pre-line"
+                      className="type-body measure whitespace-pre-line"
                       style={{
                         color: "var(--content-secondary)",
                         ...(isLongDescription && !descExpanded
@@ -280,7 +280,7 @@ export function LabShowcase({ lab, locale, backLabel }: { lab: LabData; locale: 
               <div className="space-y-4">
                 {lab.leaderName && (
                   <div className="glass-card rounded-2xl p-5 text-center" style={{ boxShadow: "var(--card-shadow)" }}>
-                    <p className="text-[12px] font-bold uppercase tracking-[0.18em] mb-4" style={{ color: "var(--accent)" }}>{tr(T.leader, locale)}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] mb-4" style={{ color: "var(--accent)" }}>{tr(T.leader, locale)}</p>
                     {lab.leaderPhoto ? (
                       <div className="relative w-20 h-20 rounded-2xl overflow-hidden mx-auto mb-3" style={{ border: "1px solid rgba(var(--accent-rgb),0.35)" }}>
                         <Image src={lab.leaderPhoto} alt={lab.leaderName} fill className="object-cover" />
@@ -488,7 +488,7 @@ export function LabShowcase({ lab, locale, backLabel }: { lab: LabData; locale: 
           <Reveal>
             <div className="cta-flow-border">
               <div className="rounded-3xl p-8 sm:p-12 text-center" style={{ background: "var(--card-solid)", backdropFilter: "blur(20px)" }}>
-                <h2 className="font-display font-bold text-content mb-3" style={{ fontSize: "clamp(22px,3vw,34px)" }}>{tr(T.contact, locale)}</h2>
+                <h2 className="type-h3 text-content mb-3">{tr(T.contact, locale)}</h2>
                 <p className="mb-7 max-w-xl mx-auto" style={{ color: "var(--content-secondary)" }}>{tr(T.ctaText, locale)}</p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   {lab.contactPhone && (

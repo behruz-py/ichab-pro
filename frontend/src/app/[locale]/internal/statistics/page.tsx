@@ -75,7 +75,7 @@ export default async function InternalStatisticsPage({ params: { locale } }: Pro
       {sections.length > 0 && <StatsProgressNav sections={sections.map((s) => ({ id: s.id, label: s.label }))} />}
       <StatsSpotlight />
 
-      <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="relative z-10 max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <StaffBar user={user} locale={locale} />
         <StatsHero locale={locale} kpis={ds.kpis ?? []} />
 

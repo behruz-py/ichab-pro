@@ -89,7 +89,7 @@ export function Header() {
             style={{ background: "linear-gradient(90deg, transparent 0%, rgba(var(--accent-rgb),0.7) 40%, rgba(var(--accent-rgb),0.9) 50%, rgba(var(--accent-rgb),0.7) 60%, transparent 100%)" }}
           />
 
-          <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-[64px] flex items-center justify-between gap-3">
+          <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 h-[64px] flex items-center justify-between gap-3">
 
             {/* ── Logo ──────────────────────────────────────────────────── */}
             <Link
@@ -124,10 +124,10 @@ export function Header() {
                 <p
                   className="font-semibold uppercase self-center leading-[1.40]"
                   style={{
-                    fontSize: "8px",
-                    letterSpacing: "0.07em",
-                    color: "rgba(var(--accent-rgb),0.52)",
-                    maxWidth: "110px",
+                    fontSize: "11px",
+                    letterSpacing: "0.06em",
+                    color: "var(--content-secondary)",
+                    maxWidth: "150px",
                   }}
                 >
                   {FULL_NAME[locale] ?? FULL_NAME.uz}
@@ -376,7 +376,7 @@ export function Header() {
 
               <nav className="flex-1 overflow-y-auto px-3 py-4">
                 <div className="mb-3">
-                  <p className="px-4 mb-1.5 text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color: "rgba(var(--accent-rgb),0.55)" }}>
+                  <p className="px-4 mb-1.5 text-xs font-bold uppercase tracking-[0.14em]" style={{ color: "rgba(var(--accent-rgb),0.55)" }}>
                     {t("company")}
                   </p>
                   <div className="space-y-0.5">

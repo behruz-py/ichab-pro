@@ -45,9 +45,9 @@ function SectionHead({ index, label, title, text }: { index: number; label: stri
     <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-16">
       <div className="lg:col-span-7">
         <SectionLabel index={index} label={label} />
-        <h2 className="font-display font-bold leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(32px,4vw,64px)", color: "var(--content)" }}>{title}</h2>
+        <h2 className="type-h2" style={{ color: "var(--content)" }}>{title}</h2>
       </div>
-      <p className="lg:col-span-5 leading-relaxed" style={{ fontSize: "clamp(15px,1.2vw,18px)", color: "var(--content-secondary)" }}>{text}</p>
+      <p className="type-lead lg:col-span-5" style={{ color: "var(--content-secondary)" }}>{text}</p>
     </div>
   );
 }
@@ -73,20 +73,20 @@ export default async function PartnersPage({ params: { locale } }: Props) {
       <div className="absolute inset-x-0 top-0 h-[560px] pointer-events-none" aria-hidden
         style={{ background: "radial-gradient(ellipse 55% 60% at 85% 0%, rgba(var(--accent-rgb),0.12), transparent 70%)" }} />
 
-      <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28">
+      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28">
         <header className="mb-20 sm:mb-28">
           <SectionLabel index={section++} label={tr(EYEBROW)} />
-          <h1 className="font-display font-bold leading-[1.02] tracking-[-0.025em]" style={{ fontSize: "clamp(40px,6vw,96px)", color: "var(--content)" }}>
+          <h1 className="type-h1" style={{ color: "var(--content)" }}>
             {t("title")}
           </h1>
-          <p className="mt-6 max-w-2xl leading-relaxed" style={{ fontSize: "clamp(16px,1.3vw,19px)", color: "var(--content-secondary)" }}>{t("subtitle")}</p>
+          <p className="type-lead mt-6 max-w-2xl" style={{ color: "var(--content-secondary)" }}>{t("subtitle")}</p>
 
           {partners.length > 0 && (
             <dl className="mt-12 grid grid-cols-2 sm:flex sm:flex-wrap gap-y-8">
               {kpis.map(([v, label]) => (
                 <div key={label} className="flex flex-col-reverse pr-6 sm:px-10 sm:first:pl-0 sm:border-l sm:first:border-l-0" style={{ borderColor: "var(--border)" }}>
                   <dt className="mt-2.5 text-xs uppercase tracking-[0.18em]" style={{ color: "var(--content-muted)" }}>{label}</dt>
-                  <dd className="font-display font-bold leading-none tabular-nums" style={{ fontSize: "clamp(36px,3.8vw,60px)", background: "var(--hero-accent-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{v}</dd>
+                  <dd className="type-stat" style={{ background: "var(--hero-accent-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{v}</dd>
                 </div>
               ))}
             </dl>

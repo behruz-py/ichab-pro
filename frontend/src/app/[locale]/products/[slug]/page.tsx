@@ -134,7 +134,7 @@ export default async function ProductDetailPage({ params: { locale, slug } }: Pr
       <div className="absolute inset-x-0 top-0 h-[560px] pointer-events-none" aria-hidden
         style={{ background: `radial-gradient(ellipse 50% 60% at 20% 0%, rgba(${rgb},0.14), transparent 70%)` }} />
 
-      <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-20 sm:pb-24">
+      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-20 sm:pb-24">
         <nav className="flex items-center gap-2 text-sm mb-6 sm:mb-8 flex-wrap" style={{ color: "var(--content-muted)" }}>
           <Link href={`/${locale}/products`} className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]">
             <ArrowLeft size={15} /> {t("title")}
@@ -158,12 +158,12 @@ export default async function ProductDetailPage({ params: { locale, slug } }: Pr
                 )}
               </div>
 
-              <h1 className="font-display font-bold leading-[1.05] tracking-[-0.02em] first-letter:uppercase" style={{ fontSize: "clamp(28px,3.4vw,52px)", color: "var(--content)" }}>
+              <h1 className="type-h2 first-letter:uppercase" style={{ color: "var(--content)" }}>
                 {product.name || slug}
               </h1>
 
               {product.short_description && (
-                <p className="mt-4 sm:mt-6 leading-relaxed max-w-[60ch]" style={{ fontSize: "clamp(15px,1.15vw,18px)", color: "var(--content-secondary)" }}>{product.short_description}</p>
+                <p className="type-lead mt-4 sm:mt-6 max-w-[60ch]" style={{ color: "var(--content-secondary)" }}>{product.short_description}</p>
               )}
 
               <dl className="mt-6 sm:mt-8 grid grid-cols-2" style={{ borderTop: "1px solid var(--border)" }}>
@@ -200,13 +200,13 @@ export default async function ProductDetailPage({ params: { locale, slug } }: Pr
             <SectionLabel index={1} label={SPECS_LABEL[locale] ?? SPECS_LABEL.uz} />
             <div className={`grid gap-12 lg:gap-16 ${sideBySide ? "lg:grid-cols-12" : ""}`}>
               {product.description && (
-                <p className={`leading-[1.75] whitespace-pre-line max-w-[68ch] ${sideBySide ? "lg:col-span-7" : ""}`}
-                  style={{ fontSize: "clamp(16px,1.25vw,19px)", color: "var(--content)" }}>{product.description}</p>
+                <p className={`type-body whitespace-pre-line max-w-[68ch] ${sideBySide ? "lg:col-span-7" : ""}`}
+                  style={{ color: "var(--content)" }}>{product.description}</p>
               )}
 
               {specs.length > 0 && (
                 <div className={sideBySide ? "lg:col-span-5" : "max-w-5xl"}>
-                  <h2 className="font-display font-bold mb-3" style={{ fontSize: "clamp(19px,1.6vw,24px)", color: "var(--content)" }}>{t("specs_title")}</h2>
+                  <h2 className="type-h3 mb-3" style={{ color: "var(--content)" }}>{t("specs_title")}</h2>
                   <dl style={{ borderTop: "1px solid var(--border)" }}>
                     {specs.map((spec) => (
                       <div key={spec.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
@@ -232,7 +232,7 @@ export default async function ProductDetailPage({ params: { locale, slug } }: Pr
         {related.length > 0 && (
           <section>
             <SectionLabel index={product.description || specs.length > 0 || table ? 2 : 1} label={RELATED_LABEL[locale] ?? RELATED_LABEL.uz} />
-            <h2 className="font-display font-bold leading-[1.05] tracking-[-0.02em] mb-4" style={{ fontSize: "clamp(28px,3vw,44px)", color: "var(--content)" }}>{t("related")}</h2>
+            <h2 className="type-h2 mb-4" style={{ color: "var(--content)" }}>{t("related")}</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-4">
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} locale={locale} rgb={rgb}

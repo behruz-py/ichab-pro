@@ -256,7 +256,46 @@
   }
 
   .container-section {
-    @apply max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-site mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ─── TYPE SCALE ─────────────────────────────────────────────────────────
+     The ONLY heading/text sizes the site uses. Each role is one fluid size
+     (min at 390px → max at ~1440px), so every page title, section title and
+     card title matches its siblings everywhere. Do not add ad-hoc
+     fontSize clamps in components — pick a role.                          */
+  .type-display { font-family: 'Space Grotesk','DM Sans',sans-serif; font-weight: 700;
+    font-size: clamp(38px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.025em; }
+  .type-h1      { font-family: 'Space Grotesk','DM Sans',sans-serif; font-weight: 700;
+    font-size: clamp(36px, 4.2vw, 60px); line-height: 1.06; letter-spacing: -0.022em; }
+  .type-h2      { font-family: 'Space Grotesk','DM Sans',sans-serif; font-weight: 700;
+    font-size: clamp(30px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
+  .type-h3      { font-family: 'Space Grotesk','DM Sans',sans-serif; font-weight: 600;
+    font-size: clamp(20px, 1.65vw, 24px); line-height: 1.3; letter-spacing: -0.01em; }
+  .type-h4      { font-family: 'Space Grotesk','DM Sans',sans-serif; font-weight: 600;
+    font-size: clamp(17px, 1.25vw, 19px); line-height: 1.35; }
+  .type-lead    { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; }
+  .type-body    { font-size: 17px; line-height: 1.65; }
+  .type-small   { font-size: 15px; line-height: 1.55; }
+  .type-caption { font-size: 13px; line-height: 1.45; }
+  /* big figures (KPI counts) and decorative step numerals */
+  .type-stat    { font-family: 'Space Grotesk','DM Sans',sans-serif; font-weight: 700;
+    font-size: clamp(40px, 4vw, 60px); line-height: 1; font-variant-numeric: tabular-nums; }
+  .type-numeral { font-family: 'Space Grotesk','DM Sans',sans-serif; font-weight: 700;
+    font-size: clamp(48px, 5vw, 80px); line-height: 1; font-variant-numeric: tabular-nums; }
+
+  /* comfortable reading width for running text */
+  .measure { max-width: 68ch; }
+
+  /* ─── VERTICAL RHYTHM ────────────────────────────────────────────────────
+     Three section paddings only.                                         */
+  .section-sm { padding-block: 48px; }
+  .section    { padding-block: 64px; }
+  .section-lg { padding-block: 80px; }
+  @media (min-width: 1024px) {
+    .section-sm { padding-block: 64px; }
+    .section    { padding-block: 96px; }
+    .section-lg { padding-block: 128px; }
   }
 }
 

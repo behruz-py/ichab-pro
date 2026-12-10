@@ -40,14 +40,14 @@ function Seal({ text, count }: { text: string; count: number }) {
 
 export function Accreditation({ index, locale, certificates }: { index: number; locale: string; certificates: Certificate[] }) {
   return (
-    <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+    <section className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 section">
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-5">
           <SectionLabel index={index} label={tr(T.accreditation, locale)} />
-          <h2 className="font-display font-bold leading-[1.05] tracking-[-0.02em] mb-5" style={{ fontSize: "clamp(32px,3.8vw,56px)", color: "var(--content)" }}>
+          <h2 className="type-h2 mb-5" style={{ color: "var(--content)" }}>
             {tr(T.accreditationTitle, locale)}
           </h2>
-          <p className="max-w-md leading-relaxed mb-10" style={{ fontSize: 17, color: "var(--content-secondary)" }}>{tr(T.accreditationSub, locale)}</p>
+          <p className="type-body max-w-md mb-10" style={{ color: "var(--content-secondary)" }}>{tr(T.accreditationSub, locale)}</p>
           <Seal text={tr(T.seal, locale)} count={certificates.length} />
         </div>
 
@@ -65,10 +65,10 @@ export function Accreditation({ index, locale, certificates }: { index: number; 
                     <Icon size={20} style={{ color: `rgb(${rgb})` }} />
                   </span>
                   <div className="min-w-0">
-                    <span className="inline-block mb-2 text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: `rgb(${rgb})` }}>
+                    <span className="inline-block mb-2 text-xs font-bold uppercase tracking-[0.18em]" style={{ color: `rgb(${rgb})` }}>
                       {tr(c.is_international ? T.intl : T.national, locale)}
                     </span>
-                    <h3 className="font-display font-semibold leading-snug" style={{ fontSize: "clamp(17px,1.5vw,22px)", color: "var(--content)" }}>{c.name}</h3>
+                    <h3 className="type-h3" style={{ color: "var(--content)" }}>{c.name}</h3>
                     {c.issuing_organization && (
                       <p className="mt-2 text-sm" style={{ color: "var(--content-muted)" }}>{c.issuing_organization}</p>
                     )}

@@ -28,6 +28,11 @@ const config: Config = {
         "5xl": ["51px", { lineHeight: "1" }],
         "6xl": ["63px", { lineHeight: "1" }],
       },
+      // Site content width — one value everywhere (was 1600px, which let
+      // running text reach 130-150 characters per line on wide screens).
+      maxWidth: {
+        site: "1280px",
+      },
       colors: {
         // Theme-aware semantic tokens — backed by CSS variables
         surface: {

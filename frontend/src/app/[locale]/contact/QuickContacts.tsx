@@ -75,7 +75,7 @@ export function QuickContacts({ locale, phones, email, address, hours }: {
         <div className="space-y-3">
           {phones.map((p) => (
             <div key={p} className="flex items-center justify-between gap-3">
-              <a href={`tel:${p.replace(/[\s-]/g, "")}`} className={link} style={{ fontSize: "clamp(22px,2vw,30px)", color: "var(--content)" }}>{p}</a>
+              <a href={`tel:${p.replace(/[\s-]/g, "")}`} className={`type-h3 ${link}`} style={{ color: "var(--content)" }}>{p}</a>
               <CopyButton value={p} locale={locale} />
             </div>
           ))}
@@ -90,14 +90,14 @@ export function QuickContacts({ locale, phones, email, address, hours }: {
 
       <Column i={1} Icon={Mail} title={t("write")}>
         <div className="flex items-center justify-between gap-3">
-          <a href={`mailto:${email}`} className={`${link} break-all`} style={{ fontSize: "clamp(22px,2vw,30px)", color: "var(--content)" }}>{email}</a>
+          <a href={`mailto:${email}`} className={`type-h3 ${link} break-all`} style={{ color: "var(--content)" }}>{email}</a>
           <CopyButton value={email} locale={locale} />
         </div>
         <p className="mt-4 text-sm" style={{ color: "var(--content-secondary)" }}>{t("reply")}</p>
       </Column>
 
       <Column i={2} Icon={MapPin} title={t("visit")}>
-        <p className="leading-relaxed" style={{ fontSize: 17, color: "var(--content)" }}>{address}</p>
+        <p className="type-body" style={{ color: "var(--content)" }}>{address}</p>
         <a href={MAP_URL} target="_blank" rel="noopener noreferrer"
           className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--accent)" }}>
           {t("map")} <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:rotate-45" />

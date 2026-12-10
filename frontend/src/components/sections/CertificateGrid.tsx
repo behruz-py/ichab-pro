@@ -112,7 +112,7 @@ function CertCard({ cert, locale }: { cert: Certificate; locale: string }) {
         <span className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg"
           style={{ background: `rgba(${rgb},0.95)`, color: "#fff" }}>
           <Icon size={12} />
-          <span className="font-mono text-[11px] font-bold tracking-wide uppercase">
+          <span className="font-mono text-xs font-bold tracking-wide uppercase">
             {cert.is_international ? "INTL" : "NAT"}
           </span>
         </span>

@@ -16,11 +16,11 @@ export function StructureIndex({ index, locale, divisions }: { index: number; lo
   const [active, setActive] = useState<number | null>(null);
 
   return (
-    <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+    <section className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 section">
       <div className="grid lg:grid-cols-12 gap-8 mb-14">
         <div className="lg:col-span-7">
           <SectionLabel index={index} label={tr(T.structure, locale)} />
-          <h2 className="font-display font-bold leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(34px,4.2vw,64px)", color: "var(--content)" }}>
+          <h2 className="type-h2" style={{ color: "var(--content)" }}>
             {tr(T.structureTitle, locale)}
           </h2>
         </div>
@@ -29,7 +29,7 @@ export function StructureIndex({ index, locale, divisions }: { index: number; lo
             <Factory size={16} style={{ color: "var(--accent)" }} />
             <span className="text-sm font-semibold" style={{ color: "var(--content)" }}>{tr(T.hub, locale)}</span>
           </div>
-          <p className="leading-relaxed" style={{ fontSize: 17, color: "var(--content-secondary)" }}>{structureSub(divisions.length, locale)}</p>
+          <p className="type-body" style={{ color: "var(--content-secondary)" }}>{structureSub(divisions.length, locale)}</p>
         </div>
       </div>
 
@@ -65,18 +65,18 @@ export function StructureIndex({ index, locale, divisions }: { index: number; lo
 
                 <span className="relative hidden lg:block">
                   {code && (
-                    <span className="inline-block font-mono text-[12px] font-bold tracking-wide px-2.5 py-1 rounded-md"
+                    <span className="inline-block font-mono text-xs font-bold tracking-wide px-2.5 py-1 rounded-md"
                       style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{code}</span>
                   )}
                 </span>
 
                 <span className="relative min-w-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
                   {code && (
-                    <span className="lg:hidden inline-block mb-1.5 font-mono text-[11px] font-bold tracking-wide px-2 py-0.5 rounded"
+                    <span className="lg:hidden inline-block mb-1.5 font-mono text-xs font-bold tracking-wide px-2 py-0.5 rounded"
                       style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{code}</span>
                   )}
-                  <span className="block font-display font-semibold leading-snug first-letter:uppercase"
-                    style={{ fontSize: "clamp(17px,1.7vw,26px)", color: "var(--content)" }}>{div.name}</span>
+                  <span className="type-h3 block first-letter:uppercase"
+                    style={{ color: "var(--content)" }}>{div.name}</span>
                   {div.short_description && (
                     <span className="block mt-1.5 text-sm leading-relaxed line-clamp-2" style={{ color: "var(--content-secondary)" }}>{div.short_description}</span>
                   )}

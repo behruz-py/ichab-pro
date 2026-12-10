@@ -17,7 +17,7 @@ export function ScrollRevealText({ index, label, text }: { index: number; label:
   const words = text.split(/\s+/).filter(Boolean);
 
   return (
-    <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+    <section className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 section">
       <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
         <div className="lg:col-span-3">
           <div className="lg:sticky lg:top-28"><SectionLabel index={index} label={label} /></div>

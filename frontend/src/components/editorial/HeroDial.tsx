@@ -80,7 +80,7 @@ export function HeroDial({ tags, run }: { tags: string[]; run: boolean }) {
           return (
             <div key={t} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${round(left)}%`, top: `${round(top)}%` }}>
               <span className="block animate-[orbit-ccw_70s_linear_infinite] motion-reduce:animate-none">
-                <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider whitespace-nowrap"
+                <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-bold tracking-wider whitespace-nowrap"
                   style={{ background: "rgba(8,18,38,0.85)", border: "1px solid rgba(255,255,255,0.16)", color: "rgba(255,255,255,0.85)", backdropFilter: "blur(6px)" }}>
                   <span className="w-1.5 h-1.5 rounded-full lab-active-dot" style={{ background: i % 2 ? "#38BDF8" : "#F59E0B" }} />
                   {t}

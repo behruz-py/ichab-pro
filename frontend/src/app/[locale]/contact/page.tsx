@@ -39,12 +39,12 @@ export default async function ContactPage({ params: { locale } }: Props) {
       <div className="absolute inset-x-0 top-0 h-[560px] pointer-events-none" aria-hidden
         style={{ background: "radial-gradient(ellipse 55% 60% at 85% 0%, rgba(var(--accent-rgb),0.12), transparent 70%)" }} />
 
-      <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-28">
+      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-28">
         <header className="mb-12 sm:mb-16">
-          <h1 className="font-display font-bold leading-[1.02] tracking-[-0.025em]" style={{ fontSize: "clamp(40px,6vw,96px)", color: "var(--content)" }}>
+          <h1 className="type-h1" style={{ color: "var(--content)" }}>
             {t("title")}
           </h1>
-          <p className="mt-6 max-w-2xl leading-relaxed" style={{ fontSize: "clamp(16px,1.3vw,19px)", color: "var(--content-secondary)" }}>{t("subtitle")}</p>
+          <p className="type-lead mt-6 max-w-2xl" style={{ color: "var(--content-secondary)" }}>{t("subtitle")}</p>
         </header>
 
         <QuickContacts locale={locale} phones={[tf("phone"), tf("phone2")]} email={tf("email")} address={tf("address")} hours={tf("hours_value")} />
@@ -52,8 +52,8 @@ export default async function ContactPage({ params: { locale } }: Props) {
         <section className="grid lg:grid-cols-12 gap-12 lg:gap-20 mt-20 sm:mt-28">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <h2 className="font-display font-bold leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(32px,3.4vw,52px)", color: "var(--content)" }}>{tr(FORM_TITLE)}</h2>
-              <p className="mt-5 leading-relaxed max-w-sm" style={{ fontSize: 17, color: "var(--content-secondary)" }}>{tr(FORM_TEXT)}</p>
+              <h2 className="type-h2" style={{ color: "var(--content)" }}>{tr(FORM_TITLE)}</h2>
+              <p className="type-body mt-5 max-w-sm" style={{ color: "var(--content-secondary)" }}>{tr(FORM_TEXT)}</p>
               <dl className="mt-10 space-y-3 text-sm" style={{ color: "var(--content-secondary)" }}>
                 <div className="flex items-center gap-3">
                   <Printer size={15} style={{ color: "var(--content-muted)" }} />

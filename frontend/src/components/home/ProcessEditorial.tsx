@@ -44,14 +44,14 @@ function Step({ i, title, desc }: { i: number; title: string; desc: string }) {
   return (
     <div ref={ref} className="relative pt-10">
       <span className="absolute top-0 left-0 -translate-y-1/2 w-3 h-3 rounded-full" style={{ background: `rgb(${c})`, boxShadow: `0 0 0 6px rgba(${c},0.15)` }} />
-      <span className="relative inline-block font-display font-bold tabular-nums leading-none select-none mb-6" style={{ fontSize: "clamp(64px,6.4vw,104px)" }} aria-hidden>
+      <span className="type-numeral relative inline-block select-none mb-6" aria-hidden>
         <span style={{ WebkitTextStroke: `1.5px rgba(${c},0.55)`, WebkitTextFillColor: "transparent", color: "transparent" }}>{num}</span>
         <motion.span className="absolute inset-0" style={{ color: `rgb(${c})` }}
           initial={{ clipPath: "inset(100% 0 0 0)" }} animate={inView ? { clipPath: "inset(0% 0 0 0)" } : {}}
           transition={{ duration: 1.1, delay: 0.2 + i * 0.15, ease: EASE }}>{num}</motion.span>
       </span>
-      <h3 className="font-display font-bold mb-3" style={{ fontSize: "clamp(20px,1.7vw,26px)", color: "var(--content)" }}>{title}</h3>
-      <p className="leading-relaxed max-w-xs" style={{ fontSize: 15.5, color: "var(--content-secondary)" }}>{desc}</p>
+      <h3 className="type-h3 mb-3" style={{ color: "var(--content)" }}>{title}</h3>
+      <p className="type-small max-w-xs" style={{ color: "var(--content-secondary)" }}>{desc}</p>
     </div>
   );
 }
@@ -61,13 +61,13 @@ export function ProcessEditorial({ index, label, locale }: { index: number; labe
   const lineRef = useRef<HTMLDivElement>(null);
   const lineInView = useInView(lineRef, { once: true, amount: 0.3 });
   return (
-    <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+    <section className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 section">
       <div className="grid lg:grid-cols-12 gap-8 mb-16">
         <div className="lg:col-span-7">
           <SectionLabel index={index} label={label} />
-          <h2 className="font-display font-bold leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(34px,4.2vw,64px)", color: "var(--content)" }}>{TITLE[locale] ?? TITLE.uz}</h2>
+          <h2 className="type-h2" style={{ color: "var(--content)" }}>{TITLE[locale] ?? TITLE.uz}</h2>
         </div>
-        <p className="lg:col-span-5 lg:self-end leading-relaxed" style={{ fontSize: 17, color: "var(--content-secondary)" }}>{SUB[locale] ?? SUB.uz}</p>
+        <p className="type-body lg:col-span-5 lg:self-end" style={{ color: "var(--content-secondary)" }}>{SUB[locale] ?? SUB.uz}</p>
       </div>
 
       <div ref={lineRef} className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-14">

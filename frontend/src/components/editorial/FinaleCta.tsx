@@ -20,9 +20,9 @@ export function FinaleCta({ locale }: { locale: string }) {
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none" aria-hidden
         style={{ background: "radial-gradient(ellipse 50% 45% at 50% 55%, rgba(var(--accent-rgb),0.13), transparent 72%)" }} />
-      <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-40 text-center">
+      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-40 text-center">
         <span className="inline-block mb-8 text-xs font-bold uppercase tracking-[0.28em]" style={{ color: "var(--accent)" }}>{t("eyebrow")}</span>
-        <h2 className="font-display font-bold leading-[0.98] tracking-[-0.03em]" style={{ fontSize: "clamp(42px, 7.6vw, 128px)", color: "var(--content)" }}>
+        <h2 className="type-display" style={{ color: "var(--content)" }}>
           {lines.map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">
               <motion.span className="inline-block"
@@ -34,7 +34,7 @@ export function FinaleCta({ locale }: { locale: string }) {
             </span>
           ))}
         </h2>
-        <p className="mt-8 mb-12 max-w-xl mx-auto leading-relaxed" style={{ fontSize: 18, color: "var(--content-secondary)" }}>{t("text")}</p>
+        <p className="type-lead mt-8 mb-12 max-w-xl mx-auto" style={{ color: "var(--content-secondary)" }}>{t("text")}</p>
         <PillLink href={`/${locale}/contact`}>{t("btn")}</PillLink>
       </div>
     </section>

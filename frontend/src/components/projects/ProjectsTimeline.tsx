@@ -37,8 +37,8 @@ function Row({ p, n, rgb, locale, open, onToggle }: { p: Project; n: number; rgb
           {String(n).padStart(2, "0")}
         </span>
         <span className="min-w-0">
-          <span className="block font-display font-semibold leading-snug transition-colors duration-300 group-hover:text-[var(--accent)]"
-            style={{ fontSize: "clamp(17px,1.5vw,23px)", color: "var(--content)" }}>{p.name}</span>
+          <span className="type-h3 block transition-colors duration-300 group-hover:text-[var(--accent)]"
+            style={{ color: "var(--content)" }}>{p.name}</span>
           <span className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 text-sm" style={{ color: "var(--content-secondary)" }}>
             {month && <span className="font-mono text-xs font-bold uppercase tracking-wide self-center px-2 py-0.5 rounded" style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{month}</span>}
             {p.client && <span className="inline-flex items-center gap-1.5"><Building2 size={14} />{p.client}</span>}
@@ -59,7 +59,7 @@ function Row({ p, n, rgb, locale, open, onToggle }: { p: Project; n: number; rgb
             transition={{ duration: 0.5, ease: EASE }} className="overflow-hidden">
             <div className={`pb-8 pl-[38px] sm:pl-[50px] grid gap-6 ${img ? "md:grid-cols-2" : ""}`}>
               {p.description && (
-                <p className="leading-relaxed self-center" style={{ fontSize: "clamp(15px,1.1vw,17px)", color: "var(--content-secondary)" }}>{p.description}</p>
+                <p className="type-body self-center" style={{ color: "var(--content-secondary)" }}>{p.description}</p>
               )}
               {img && (
                 <div className="relative aspect-[16/10] rounded-2xl overflow-hidden" style={{ background: "var(--surface-card)" }}>
@@ -88,7 +88,7 @@ function YearBlock({ year, items, startN, rgb, locale, openId, setOpenId, onVisi
     <section ref={ref} id={`year-${year}`} className="scroll-mt-40 grid lg:grid-cols-12 gap-x-12 gap-y-4 py-12 sm:py-16" style={{ borderTop: "1px solid var(--border)" }}>
       <div className="lg:col-span-3">
         <div className="lg:sticky lg:top-36">
-          <span className="relative inline-block font-display font-bold tabular-nums leading-none select-none" style={{ fontSize: "clamp(64px,7vw,120px)" }} aria-hidden>
+          <span className="type-numeral relative inline-block select-none" aria-hidden>
             <span style={{ WebkitTextStroke: `1.5px rgba(${rgb},0.5)`, WebkitTextFillColor: "transparent", color: "transparent" }}>{yr}</span>
             <motion.span className="absolute inset-0" style={{ color: `rgb(${rgb})` }}
               initial={{ clipPath: "inset(100% 0 0 0)" }} animate={filled ? { clipPath: "inset(0% 0 0 0)" } : {}}
@@ -154,7 +154,7 @@ export function ProjectsTimeline({ projects, locale }: { projects: Project[]; lo
                 className="shrink-0 inline-flex items-baseline gap-1.5 px-4 py-2 rounded-full transition-all duration-300"
                 style={on ? { background: `rgb(${rgb})`, color: "#fff" } : { border: "1px solid var(--border)", color: "var(--content-secondary)" }}>
                 <span className="font-display font-bold tabular-nums">{year}</span>
-                <span className="font-mono text-[11px] font-bold opacity-75">{items.length}</span>
+                <span className="font-mono text-xs font-bold opacity-75">{items.length}</span>
               </a>
             );
           })}

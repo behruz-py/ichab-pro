@@ -15,11 +15,11 @@ function Stat({ s, i, run }: { s: HeroStat; i: number; run: boolean }) {
       transition={{ duration: 0.7, delay: 1.0 + i * 0.12, ease: EASE }}
       className="pr-4 sm:px-8 sm:py-2 sm:first:pl-0 sm:border-l sm:first:border-l-0 border-white/[0.12]"
     >
-      <div className="font-display font-bold tabular-nums leading-none tracking-tight"
-        style={{ fontSize: "clamp(34px,4.4vw,64px)", background: "linear-gradient(180deg,#fff 30%,rgba(255,255,255,0.55))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+      <div className="type-stat"
+        style={{ background: "linear-gradient(180deg,#fff 30%,rgba(255,255,255,0.55))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
         {v.toLocaleString("ru-RU")}<span style={{ WebkitTextFillColor: "#F59E0B" }}>{s.suffix ?? "+"}</span>
       </div>
-      <p className="mt-2.5 text-[11px] sm:text-xs uppercase tracking-[0.16em] leading-snug" style={{ color: "rgba(255,255,255,0.55)" }}>{s.label}</p>
+      <p className="mt-2.5 text-xs sm:text-xs uppercase tracking-[0.16em] leading-snug" style={{ color: "rgba(255,255,255,0.55)" }}>{s.label}</p>
     </motion.div>
   );
 }
@@ -88,18 +88,17 @@ export function EditorialHero({
       </div>
 
       <motion.div style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-        className={`relative z-10 flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 ${dial ? "grid lg:grid-cols-12 gap-10 items-center" : "flex flex-col justify-center"}`}>
+        className={`relative z-10 flex-1 w-full max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 ${dial ? "grid lg:grid-cols-12 gap-10 items-center" : "flex flex-col justify-center"}`}>
        <div className={dial ? "lg:col-span-7 flex flex-col" : "contents"}>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, ease: EASE }}
           className="inline-flex self-start items-center gap-2.5 mb-8 px-3.5 py-1.5 rounded-full"
           style={{ border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.04)", backdropFilter: "blur(8px)" }}>
           <span className="w-1.5 h-1.5 rounded-full lab-active-dot" style={{ background: "#F59E0B" }} />
-          <span className="text-[11px] font-bold uppercase tracking-[0.28em]" style={{ color: "rgba(255,255,255,0.75)" }}>{badge}</span>
+          <span className="text-xs font-bold uppercase tracking-[0.28em]" style={{ color: "rgba(255,255,255,0.75)" }}>{badge}</span>
         </motion.div>
 
         <h1 aria-label={title}
-          className={`font-display font-bold text-white leading-[1.02] tracking-[-0.025em] ${uppercase ? "uppercase" : ""}`}
-          style={{ fontSize: dial ? "clamp(30px, 4.3vw, 78px)" : uppercase ? "clamp(30px, 5.6vw, 96px)" : "clamp(38px, 6.4vw, 104px)" }}>
+          className={`${dial || uppercase ? "type-h1" : "type-display"} text-white ${uppercase ? "uppercase" : ""}`}>
           {words.map((w, i) => (
             <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.1em] mr-[0.24em] last:mr-0">
               <motion.span
@@ -117,7 +116,7 @@ export function EditorialHero({
 
         {subtitle && (
           <motion.p initial={{ opacity: 0, y: 14 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: afterTitle, ease: EASE }}
-            className="mt-8 max-w-2xl leading-relaxed" style={{ fontSize: "clamp(16px,1.35vw,20px)", color: "rgba(255,255,255,0.68)" }}>
+            className="type-lead mt-8 max-w-2xl" style={{ color: "rgba(255,255,255,0.68)" }}>
             {subtitle}
           </motion.p>
         )}
@@ -145,7 +144,7 @@ export function EditorialHero({
         )}
       </motion.div>
 
-      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+      <div className="relative z-10 w-full max-w-site mx-auto px-4 sm:px-6 lg:px-8 pb-10">
         <div className="h-px w-full mb-8" style={{ background: "linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04))" }} />
         <div className="flex flex-wrap items-end justify-between gap-8">
           {stats.length > 0 && (
@@ -154,7 +153,7 @@ export function EditorialHero({
             </div>
           )}
           <motion.div initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 1.6, duration: 0.8 }}
-            className="hidden md:flex items-center gap-3 text-[11px] uppercase tracking-[0.28em]" style={{ color: "rgba(255,255,255,0.5)" }}>
+            className="hidden md:flex items-center gap-3 text-xs uppercase tracking-[0.28em]" style={{ color: "rgba(255,255,255,0.5)" }}>
             {scrollLabel}
             <span className="relative block w-px h-12 overflow-hidden" style={{ background: "rgba(255,255,255,0.15)" }}>
               <motion.span className="absolute inset-x-0 top-0 h-1/2" style={{ background: "#F59E0B" }}

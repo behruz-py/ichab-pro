@@ -43,20 +43,20 @@ export default async function ProductsPage({ params: { locale } }: Props) {
       <div className="absolute inset-x-0 top-0 h-[520px] pointer-events-none" aria-hidden
         style={{ background: "radial-gradient(ellipse 55% 60% at 85% 0%, rgba(var(--accent-rgb),0.12), transparent 70%)" }} />
 
-      <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-24">
+      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-24">
         <header className="grid lg:grid-cols-12 gap-10 mb-14 sm:mb-20">
           <div className="lg:col-span-8">
             <SectionLabel index={1} label={EYEBROW[locale] ?? EYEBROW.uz} />
-            <h1 className="font-display font-bold leading-[1.02] tracking-[-0.025em]" style={{ fontSize: "clamp(40px,6vw,96px)", color: "var(--content)" }}>
+            <h1 className="type-h1" style={{ color: "var(--content)" }}>
               {t("title")}
             </h1>
-            <p className="mt-6 max-w-2xl leading-relaxed" style={{ fontSize: "clamp(16px,1.3vw,19px)", color: "var(--content-secondary)" }}>{t("subtitle")}</p>
+            <p className="type-lead mt-6 max-w-2xl" style={{ color: "var(--content-secondary)" }}>{t("subtitle")}</p>
           </div>
           {products.length > 0 && (
             <div className="lg:col-span-4 lg:self-end flex gap-10 lg:justify-end">
               {[[products.length, UNIT], [usedCats, CATS]].map(([n, label], i) => (
                 <div key={i}>
-                  <div className="font-display font-bold leading-none tabular-nums" style={{ fontSize: "clamp(44px,4.4vw,72px)", background: "var(--hero-accent-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                  <div className="type-stat" style={{ background: "var(--hero-accent-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                     {n as number}
                   </div>
                   <div className="mt-2 text-xs uppercase tracking-[0.2em]" style={{ color: "var(--content-muted)" }}>{(label as Record<string, string>)[locale] ?? (label as Record<string, string>).uz}</div>

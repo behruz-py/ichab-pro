@@ -45,7 +45,7 @@ function Preview({ p, i }: { p: Project; i: number }) {
       <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(3,8,20,0.92) 0%, rgba(3,8,20,0.35) 45%, transparent 70%)" }} />
       <div className="absolute inset-x-0 bottom-0 p-6 sm:p-9 text-white">
         {year && <span className="inline-block mb-3 px-2.5 py-1 rounded-md font-mono text-xs font-bold" style={{ background: `rgb(${c})`, color: "#06101f" }}>{year}</span>}
-        <h3 className="font-display font-semibold leading-snug max-w-2xl" style={{ fontSize: "clamp(18px,1.7vw,26px)" }}>{p.name}</h3>
+        <h3 className="type-h3 max-w-2xl">{p.name}</h3>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-white/75">
           {p.client && <span className="inline-flex items-center gap-1.5"><Building2 size={14} />{p.client}</span>}
           {p.location && <span className="inline-flex items-center gap-1.5"><MapPin size={14} />{p.location}</span>}
@@ -80,16 +80,16 @@ export function ProjectsShowcase({
   const p = shown[active];
 
   return (
-    <section ref={ref} className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+    <section ref={ref} className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 section">
       <div className="grid lg:grid-cols-12 gap-8 mb-12">
         <div className="lg:col-span-8">
           <SectionLabel index={index} label={label} />
-          <h2 className="font-display font-bold leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(34px,4.2vw,64px)", color: "var(--content)" }}>{title}</h2>
-          <p className="mt-3 max-w-xl" style={{ fontSize: 17, color: "var(--content-secondary)" }}>{subtitle}</p>
+          <h2 className="type-h2" style={{ color: "var(--content)" }}>{title}</h2>
+          <p className="type-body mt-3 max-w-xl" style={{ color: "var(--content-secondary)" }}>{subtitle}</p>
         </div>
         <div className="lg:col-span-4 lg:self-end flex items-end justify-between lg:justify-end gap-8">
           <div className="lg:text-right">
-            <div className="font-display font-bold leading-none tabular-nums" style={{ fontSize: "clamp(44px,4.4vw,72px)", background: "var(--hero-accent-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{total}</div>
+            <div className="type-stat" style={{ background: "var(--hero-accent-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{total}</div>
             <div className="text-xs uppercase tracking-[0.2em] mt-1" style={{ color: "var(--content-muted)" }}>{UNIT[locale] ?? UNIT.uz}</div>
           </div>
         </div>
@@ -118,8 +118,8 @@ export function ProjectsShowcase({
                     <span className="font-mono text-xs font-bold tabular-nums pt-1 transition-colors duration-300" style={{ color: on ? `rgb(${c})` : "var(--content-muted)" }}>
                       {yearOf(pr.completed_date) ?? String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="leading-snug line-clamp-2 transition-all duration-300"
-                      style={{ fontSize: "clamp(15px,1.15vw,17px)", fontWeight: on ? 600 : 500, color: on ? "var(--content)" : "var(--content-secondary)", transform: on ? "translateX(6px)" : "none" }}>
+                    <span className="type-body line-clamp-2 transition-all duration-300"
+                      style={{ fontWeight: on ? 600 : 500, color: on ? "var(--content)" : "var(--content-secondary)", transform: on ? "translateX(6px)" : "none" }}>
                       {pr.name}
                     </span>
                     {on && (

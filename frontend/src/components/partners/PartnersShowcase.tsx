@@ -50,7 +50,7 @@ function Meta({ partner }: { partner: Partner }) {
   return (
     <>
       {partner.country && (
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>{partner.country}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>{partner.country}</p>
       )}
       {partner.description && (
         <p className="mt-1.5 text-sm leading-relaxed" style={{ color: "var(--content-secondary)" }}>{partner.description}</p>
@@ -90,8 +90,8 @@ export function TechnologyWall({ partners }: { partners: Partner[] }) {
               <VisitArrow partner={p} />
             </div>
             <div className="mt-5">
-              <h3 className="font-display font-semibold leading-snug transition-colors duration-300 group-hover:text-[var(--accent)]"
-                style={{ fontSize: "clamp(16px,1.3vw,20px)", color: "var(--content)" }}>{p.name}</h3>
+              <h3 className="type-h4 transition-colors duration-300 group-hover:text-[var(--accent)]"
+                style={{ color: "var(--content)" }}>{p.name}</h3>
               <div className="mt-2"><Meta partner={p} /></div>
             </div>
           </MaybeLink>
@@ -118,8 +118,8 @@ export function IndustryList({ partners }: { partners: Partner[] }) {
               <VisitArrow partner={p} />
             </div>
             <div className="min-w-0 col-start-2 sm:col-start-auto">
-              <h3 className="font-display font-semibold leading-tight transition-colors duration-300 group-hover:text-[var(--accent)]"
-                style={{ fontSize: "clamp(22px,2.4vw,36px)", color: "var(--content)" }}>{p.name}</h3>
+              <h3 className="type-h3 transition-colors duration-300 group-hover:text-[var(--accent)]"
+                style={{ color: "var(--content)" }}>{p.name}</h3>
               <div className="mt-3 max-w-xl"><Meta partner={p} /></div>
             </div>
           </MaybeLink>

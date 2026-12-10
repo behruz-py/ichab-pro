@@ -49,10 +49,10 @@ export function ProductsClient({ products, categories }: Props) {
             return (
               <button key={tab.id ?? "all"} type="button" onClick={() => setSelected(tab.id)} aria-pressed={on}
                 className="relative shrink-0 pb-4 text-left transition-colors duration-300">
-                <span className="font-display font-semibold whitespace-nowrap" style={{ fontSize: "clamp(16px,1.35vw,20px)", color: on ? "var(--content)" : "var(--content-muted)" }}>
+                <span className="type-lead font-display font-semibold whitespace-nowrap" style={{ color: on ? "var(--content)" : "var(--content-muted)" }}>
                   {tab.name}
                 </span>
-                <sup className="ml-1 font-mono text-[11px] font-bold" style={{ color: on ? "var(--accent)" : "var(--content-muted)" }}>{tab.count}</sup>
+                <sup className="ml-1 font-mono text-xs font-bold" style={{ color: on ? "var(--accent)" : "var(--content-muted)" }}>{tab.count}</sup>
                 {on && <motion.span layoutId="product-tab" className="absolute left-0 right-0 -bottom-px h-[2px]" style={{ background: "var(--hero-accent-gradient)" }} transition={{ duration: 0.45, ease: EASE }} />}
               </button>
             );
@@ -78,7 +78,7 @@ export function ProductsClient({ products, categories }: Props) {
       </p>
 
       {filtered.length > 0 ? (
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-x-5 gap-y-4">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-x-5 gap-y-4">
           <AnimatePresence mode="popLayout">
             {filtered.map((p) => {
               const cid = categoryIdOf(p);
