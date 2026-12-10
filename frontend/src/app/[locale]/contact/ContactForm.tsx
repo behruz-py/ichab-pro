@@ -74,11 +74,16 @@ export function ContactForm({ locale, topics }: { locale: string; topics: string
   const [nameInvalid, setNameInvalid] = useState(false);
 
   // Product pages link here with ?product=<name>: pre-select it as the topic.
+  // The services page uses ?service=<name>, which must match a known topic.
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("product")?.trim();
+    const q = new URLSearchParams(window.location.search);
+    const p = q.get("product")?.trim();
+    const s = q.get("service")?.trim();
     if (p) {
       setProduct(p);
       setForm((f) => ({ ...f, subject: `${tr(PRODUCT)}: ${p}`, source_page: "product" }));
+    } else if (s && topics.includes(s)) {
+      setForm((f) => ({ ...f, subject: s, source_page: "services" }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

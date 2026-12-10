@@ -1,15 +1,27 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
-import { Cog } from "lucide-react";
 import { locales } from "@/i18n/request";
 import { api } from "@/lib/api-client";
-import { ServiceGroups } from "@/components/sections/ServiceGroups";
+import { EditorialHero, type HeroStat } from "@/components/editorial/EditorialHero";
+import { PillLink } from "@/components/editorial/PillLink";
+import { FinaleCta } from "@/components/editorial/FinaleCta";
+import { ServiceChapters, ServiceIndex } from "@/components/services/ServiceChapters";
 
-const BADGE: Record<string, string> = { uz: "Xizmatlar", ru: "Услуги", en: "Services" };
-const SERVICE_LABEL: Record<string, string> = { uz: "Xizmat", ru: "Услуга", en: "Service" };
-const GROUP_LABEL: Record<string, string> = { uz: "Yo'nalish", ru: "Направление", en: "Direction" };
+export const revalidate = 60;
 
 type Props = { params: { locale: string } };
+type Loc = Record<string, string>;
+const tr = (o: Loc, l: string) => o[l] ?? o.uz;
+
+const T = {
+  badge:    { uz: "Xizmatlar", ru: "Услуги", en: "Services" },
+  services: { uz: "Xizmat turi", ru: "Видов услуг", en: "Service lines" },
+  labs:     { uz: "Bajaruvchi laboratoriya", ru: "Лабораторий-исполнителей", en: "Providing laboratories" },
+  items:    { uz: "Ish va asbob turi", ru: "Видов работ и приборов", en: "Work and instrument types" },
+  cta1:     { uz: "So'rov yuborish", ru: "Отправить запрос", en: "Send a request" },
+  cta2:     { uz: "Laboratoriyalar", ru: "Лаборатории", en: "Laboratories" },
+  empty:    { uz: "Xizmatlar hali qo'shilmagan", ru: "Услуги пока не добавлены", en: "No services yet" },
+} satisfies Record<string, Loc>;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -17,94 +29,57 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params: { locale } }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "services" });
-  return { title: t("title") };
+  return { title: t("title"), description: t("subtitle") };
 }
 
 export default async function ServicesPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "services" });
+  const [t, tHero] = await Promise.all([
+    getTranslations({ locale, namespace: "services" }),
+    getTranslations({ locale, namespace: "hero" }),
+  ]);
+  const [svcRes, divRes] = await Promise.all([
+    api.services.list(locale).catch(() => null),
+    api.divisions.list(locale).catch(() => null),
+  ]);
+  const services = svcRes?.results ?? [];
+  const divisionSlugs: Record<number, string> = Object.fromEntries((divRes?.results ?? []).map((d) => [d.id, d.slug]));
 
-  const res = await api.services.list(locale).catch(() => null);
-  const services = res?.results ?? [];
-  const groupCount = new Set(services.map((s) => s.division ?? "other")).size;
+  // Real counts only.
+  const labCount = new Set(services.map((s) => s.division).filter((d) => d != null)).size;
+  const itemCount = services.reduce((n, s) => n + (s.highlights?.length ?? 0), 0);
+  const stats: HeroStat[] = [];
+  if (services.length) stats.push({ value: services.length, label: tr(T.services, locale), suffix: "" });
+  if (labCount) stats.push({ value: labCount, label: tr(T.labs, locale), suffix: "" });
+  if (itemCount) stats.push({ value: itemCount, label: tr(T.items, locale), suffix: "" });
 
   return (
-    <div style={{ minHeight: "100vh" }}>
+    <>
+      <EditorialHero
+        badge={tr(T.badge, locale)}
+        title={t("title")}
+        subtitle={t("subtitle")}
+        stats={stats}
+        scrollLabel={tHero("scroll_hint")}
+        compact
+        aside={services.length > 1 ? <ServiceIndex services={services} /> : undefined}
+        actions={
+          <>
+            <PillLink href={`/${locale}/contact`}>{tr(T.cta1, locale)}</PillLink>
+            <PillLink href={`/${locale}/divisions`} variant="ghost">{tr(T.cta2, locale)}</PillLink>
+          </>
+        }
+      />
 
-      {/* ── Hero header ── */}
-      <div className="relative overflow-hidden" style={{ paddingTop: "110px", paddingBottom: "72px" }}>
-        <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb),0.12) 0%, transparent 65%)" }}
-        />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            opacity: 0.03,
-            backgroundImage:
-              "linear-gradient(rgba(var(--accent-rgb),1) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),1) 1px,transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-        <div
-          className="absolute bottom-0 inset-x-0 h-px"
-          style={{ background: "linear-gradient(90deg,transparent,rgba(var(--accent-rgb),0.28) 50%,transparent)" }}
-        />
-
-        <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] mb-5"
-            style={{ color: "var(--accent)" }}
-          >
-            <Cog size={14} /> {BADGE[locale] ?? BADGE.uz}
-          </span>
-
-          <h1
-            className="type-h1 text-content mb-5 title-sheen"
-
-          >
-            {t("title")}
-          </h1>
-
-          <p
-            className="type-lead max-w-2xl mx-auto mb-10"
-            style={{ color: "var(--content-secondary)", lineHeight: "1.65" }}
-          >
-            {t("subtitle")}
-          </p>
-
-          <div className="flex items-center justify-center gap-3 flex-wrap">
-            <div
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold"
-              style={{
-                background: "rgba(var(--accent-rgb),0.10)",
-                border: "1px solid rgba(var(--accent-rgb),0.25)",
-                color: "var(--accent)",
-              }}
-            >
-              <span className="font-bold" style={{ fontSize: "20px", color: "var(--accent)" }}>{services.length}</span>
-              {SERVICE_LABEL[locale] ?? SERVICE_LABEL.uz}
-            </div>
-            {groupCount > 0 && (
-              <div
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold"
-                style={{
-                  background: "rgba(var(--warm-glow),0.08)",
-                  border: "1px solid rgba(var(--warm-glow),0.25)",
-                  color: "var(--warm-solid)",
-                }}
-              >
-                <span className="font-bold" style={{ fontSize: "20px", color: "var(--warm-solid)" }}>{groupCount}</span>
-                {GROUP_LABEL[locale] ?? GROUP_LABEL.uz}
-              </div>
-            )}
-          </div>
-        </div>
+      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        {services.length > 0 ? (
+          <ServiceChapters services={services} locale={locale} divisionSlugs={divisionSlugs} />
+        ) : (
+          <p className="type-lead section text-center" style={{ color: "var(--content-muted)" }}>{tr(T.empty, locale)}</p>
+        )}
       </div>
 
-      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <ServiceGroups services={services} locale={locale} />
-      </div>
-    </div>
+      <FinaleCta locale={locale} />
+    </>
   );
 }
