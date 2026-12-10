@@ -42,7 +42,7 @@ export function HeroDial({ tags, run }: { tags: string[]; run: boolean }) {
 
       {/* Dashed counter-rotating ring */}
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-0 w-full h-full animate-[orbit-ccw_60s_linear_infinite] motion-reduce:animate-none">
-        <circle cx={C} cy={C} r={204} fill="none" stroke="rgba(56,189,248,0.28)" strokeDasharray="2 10" strokeWidth={2} />
+        <circle cx={C} cy={C} r={204} fill="none" stroke="rgba(245,158,11,0.22)" strokeDasharray="2 10" strokeWidth={2} />
       </svg>
 
       {/* Gauge arc */}
@@ -51,7 +51,7 @@ export function HeroDial({ tags, run }: { tags: string[]; run: boolean }) {
           <linearGradient id="dial-arc" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#FBBF24" />
             <stop offset="60%" stopColor="#F59E0B" />
-            <stop offset="100%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#EA580C" />
           </linearGradient>
         </defs>
         <circle cx={C} cy={C} r={ARC_R} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth={10} />
@@ -80,9 +80,9 @@ export function HeroDial({ tags, run }: { tags: string[]; run: boolean }) {
           return (
             <div key={t} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${round(left)}%`, top: `${round(top)}%` }}>
               <span className="block animate-[orbit-ccw_70s_linear_infinite] motion-reduce:animate-none">
-                <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-bold tracking-wider whitespace-nowrap"
+                <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-display text-xs font-bold tracking-wider whitespace-nowrap"
                   style={{ background: "rgba(8,18,38,0.85)", border: "1px solid rgba(255,255,255,0.16)", color: "rgba(255,255,255,0.85)", backdropFilter: "blur(6px)" }}>
-                  <span className="w-1.5 h-1.5 rounded-full lab-active-dot" style={{ background: i % 2 ? "#38BDF8" : "#F59E0B" }} />
+                  <span className="w-1.5 h-1.5 rounded-full lab-active-dot" style={{ background: "#F59E0B" }} />
                   {t}
                 </span>
               </span>

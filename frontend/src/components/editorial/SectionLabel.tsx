@@ -1,7 +1,7 @@
 export function SectionLabel({ index, label }: { index: number; label: string }) {
   return (
     <div className="flex items-center gap-4 mb-8">
-      <span className="font-mono text-sm font-bold tabular-nums" style={{ color: "var(--accent)" }}>
+      <span className="font-display text-sm font-bold tabular-nums" style={{ color: "var(--accent)" }}>
         {String(index).padStart(2, "0")}
       </span>
       <span className="h-px w-12" style={{ background: "var(--accent)" }} />

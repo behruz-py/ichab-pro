@@ -76,8 +76,8 @@ export function EditorialHero({
     >
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <motion.div className="absolute rounded-full" style={{ x: blobAx, y: blobAy, width: "62vw", height: "62vw", top: "-22vw", right: "-14vw", background: "radial-gradient(circle, rgba(245,158,11,0.32), transparent 62%)", filter: "blur(40px)" }} />
-        <motion.div className="absolute rounded-full" style={{ x: blobBx, y: blobBy, width: "56vw", height: "56vw", bottom: "-26vw", left: "-16vw", background: "radial-gradient(circle, rgba(56,189,248,0.26), transparent 62%)", filter: "blur(44px)" }} />
-        <div className="absolute rounded-full" style={{ width: "36vw", height: "36vw", top: "30%", left: "38%", background: "radial-gradient(circle, rgba(139,92,246,0.14), transparent 65%)", filter: "blur(50px)" }} />
+        <motion.div className="absolute rounded-full" style={{ x: blobBx, y: blobBy, width: "56vw", height: "56vw", bottom: "-26vw", left: "-16vw", background: "radial-gradient(circle, rgba(234,88,12,0.20), transparent 62%)", filter: "blur(44px)" }} />
+        <div className="absolute rounded-full" style={{ width: "36vw", height: "36vw", top: "30%", left: "38%", background: "radial-gradient(circle, rgba(251,191,36,0.08), transparent 65%)", filter: "blur(50px)" }} />
         <div className="absolute inset-0" style={{
           backgroundImage: "linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
@@ -130,7 +130,7 @@ export function EditorialHero({
 
         {tags && tags.length > 0 && (
           <motion.div initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ duration: 0.8, delay: afterTitle + 0.35 }}
-            className={`mt-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs font-semibold tracking-[0.18em] ${dial ? "lg:hidden" : ""}`} style={{ color: "rgba(255,255,255,0.55)" }}>
+            className={`mt-10 flex flex-wrap gap-x-5 gap-y-2 font-display text-xs font-semibold tracking-[0.18em] ${dial ? "lg:hidden" : ""}`} style={{ color: "rgba(255,255,255,0.55)" }}>
             {tags.map((t, i) => (
               <span key={t} className="inline-flex items-center gap-5">{t}{i < tags.length - 1 && <span style={{ color: "#F59E0B" }}>/</span>}</span>
             ))}

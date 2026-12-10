@@ -13,7 +13,7 @@ import { EASE } from "@/components/editorial/hooks";
  * so they can't sit on the themed surface). Logos are sized by area rather than
  * height, so a long wordmark and a square mark read with the same visual weight.
  */
-function LogoPlate({ partner, fill, maxW, className = "" }: { partner: Partner; fill: number; maxW: string; className?: string }) {
+export function LogoPlate({ partner, fill, maxW, className = "" }: { partner: Partner; fill: number; maxW: string; className?: string }) {
   const [ratio, setRatio] = useState(2.5);
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLDivElement>(null);

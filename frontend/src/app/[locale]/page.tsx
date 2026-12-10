@@ -143,7 +143,7 @@ export default async function HomePage({ params: { locale } }: Props) {
       <ProcessEditorial index={next()} label={t(L.process, locale)} locale={locale} />
 
       {partners.length > 0 && (
-        <PartnersMarquee partners={partners} title={tPartners("title")} subtitle={tPartners("subtitle")} />
+        <PartnersMarquee index={next()} partners={partners} title={tPartners("title")} subtitle={tPartners("subtitle")} />
       )}
 
       <FinaleCta locale={locale} />

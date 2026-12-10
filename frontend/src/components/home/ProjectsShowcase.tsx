@@ -10,7 +10,8 @@ import { mediaUrl } from "@/lib/utils";
 import { SectionLabel } from "@/components/editorial/SectionLabel";
 import { EASE } from "@/components/editorial/hooks";
 
-const PALETTE = ["56,189,248", "16,185,129", "245,158,11", "236,72,153", "139,92,246", "6,182,212"];
+// One brand accent (was a six-colour rainbow).
+const C = "var(--accent-rgb)";
 const UNIT: Record<string, string> = { uz: "ta loyiha", ru: "проектов", en: "projects" };
 const CYCLE_MS = 6000;
 
@@ -18,7 +19,7 @@ const yearOf = (d: string | null) => (d ? new Date(d).getUTCFullYear() : null);
 const imageOf = (p: Project) => p.main_image || p.images?.[0]?.image || null;
 
 function Preview({ p, i }: { p: Project; i: number }) {
-  const c = PALETTE[i % PALETTE.length];
+  const c = C;
   const [failed, setFailed] = useState(false);
   const img = failed ? null : imageOf(p);
   const year = yearOf(p.completed_date);
@@ -44,7 +45,7 @@ function Preview({ p, i }: { p: Project; i: number }) {
       )}
       <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(3,8,20,0.92) 0%, rgba(3,8,20,0.35) 45%, transparent 70%)" }} />
       <div className="absolute inset-x-0 bottom-0 p-6 sm:p-9 text-white">
-        {year && <span className="inline-block mb-3 px-2.5 py-1 rounded-md font-mono text-xs font-bold" style={{ background: `rgb(${c})`, color: "#06101f" }}>{year}</span>}
+        {year && <span className="inline-block mb-3 px-2.5 py-1 rounded-md font-display tabular-nums text-xs font-bold" style={{ background: `rgb(${c})`, color: "#06101f" }}>{year}</span>}
         <h3 className="type-h3 max-w-2xl">{p.name}</h3>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-white/75">
           {p.client && <span className="inline-flex items-center gap-1.5"><Building2 size={14} />{p.client}</span>}
@@ -109,13 +110,13 @@ export function ProjectsShowcase({
           <ol style={{ borderTop: "1px solid var(--border)" }}>
             {shown.map((pr, i) => {
               const on = i === active;
-              const c = PALETTE[i % PALETTE.length];
+              const c = C;
               return (
                 <li key={pr.id} style={{ borderBottom: "1px solid var(--border)" }}>
                   <button type="button" onClick={() => { setActive(i); setHeld(true); }} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
                     aria-pressed={on}
                     className="relative w-full text-left grid grid-cols-[auto,1fr] gap-4 py-4 sm:py-5 pr-2">
-                    <span className="font-mono text-xs font-bold tabular-nums pt-1 transition-colors duration-300" style={{ color: on ? `rgb(${c})` : "var(--content-muted)" }}>
+                    <span className="font-display text-sm font-bold tabular-nums pt-0.5 transition-colors duration-300" style={{ color: on ? `rgb(${c})` : "var(--content-muted)" }}>
                       {yearOf(pr.completed_date) ?? String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="type-body line-clamp-2 transition-all duration-300"

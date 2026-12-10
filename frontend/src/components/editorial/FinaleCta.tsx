@@ -20,7 +20,7 @@ export function FinaleCta({ locale }: { locale: string }) {
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none" aria-hidden
         style={{ background: "radial-gradient(ellipse 50% 45% at 50% 55%, rgba(var(--accent-rgb),0.13), transparent 72%)" }} />
-      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-40 text-center">
+      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 section text-center">
         <span className="inline-block mb-8 text-xs font-bold uppercase tracking-[0.28em]" style={{ color: "var(--accent)" }}>{t("eyebrow")}</span>
         <h2 className="type-display" style={{ color: "var(--content)" }}>
           {lines.map((line, i) => (

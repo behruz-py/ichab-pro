@@ -6,7 +6,8 @@ import { SectionLabel } from "@/components/editorial/SectionLabel";
 import { EASE } from "@/components/editorial/hooks";
 
 type Loc = Record<string, string>;
-const COLORS = ["59,130,246", "139,92,246", "245,158,11", "16,185,129"];
+// One brand accent for every step (was blue/purple/amber/green).
+const C = "var(--accent-rgb)";
 
 const TITLE: Loc = { uz: "Biz qanday ishlaymiz", ru: "Как мы работаем", en: "How we work" };
 const SUB: Loc = {
@@ -39,12 +40,12 @@ const STEPS: Record<string, { title: string; desc: string }[]> = {
 function Step({ i, title, desc }: { i: number; title: string; desc: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const c = COLORS[i % COLORS.length];
+  const c = C;
   const num = String(i + 1).padStart(2, "0");
   return (
     <div ref={ref} className="relative pt-10">
       <span className="absolute top-0 left-0 -translate-y-1/2 w-3 h-3 rounded-full" style={{ background: `rgb(${c})`, boxShadow: `0 0 0 6px rgba(${c},0.15)` }} />
-      <span className="type-numeral relative inline-block select-none mb-6" aria-hidden>
+      <span className="type-numeral relative inline-block select-none mb-4 sm:mb-6" aria-hidden>
         <span style={{ WebkitTextStroke: `1.5px rgba(${c},0.55)`, WebkitTextFillColor: "transparent", color: "transparent" }}>{num}</span>
         <motion.span className="absolute inset-0" style={{ color: `rgb(${c})` }}
           initial={{ clipPath: "inset(100% 0 0 0)" }} animate={inView ? { clipPath: "inset(0% 0 0 0)" } : {}}
@@ -70,9 +71,9 @@ export function ProcessEditorial({ index, label, locale }: { index: number; labe
         <p className="type-body lg:col-span-5 lg:self-end" style={{ color: "var(--content-secondary)" }}>{SUB[locale] ?? SUB.uz}</p>
       </div>
 
-      <div ref={lineRef} className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-14">
+      <div ref={lineRef} className="relative grid grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-10 gap-y-12">
         <div className="absolute top-0 inset-x-0 h-px hidden lg:block" style={{ background: "var(--border)" }}>
-          <motion.div className="absolute inset-0 origin-left" style={{ background: "linear-gradient(90deg, rgb(59,130,246), rgb(139,92,246), rgb(245,158,11), rgb(16,185,129))" }}
+          <motion.div className="absolute inset-0 origin-left" style={{ background: "var(--hero-accent-gradient)" }}
             initial={{ scaleX: 0 }} animate={lineInView ? { scaleX: 1 } : {}} transition={{ duration: 1.6, ease: EASE }} />
         </div>
         {steps.map((s, i) => (
