@@ -29,7 +29,7 @@ const HIGHLIGHT = /avtomat|автомат|automat/i;
 /** Full-viewport dark hero: masked word-by-word headline, mouse-reactive
  * aurora field, and a cardless stats ribbon along the bottom. */
 export function EditorialHero({
-  badge, title, uppercase, subtitle, stats, scrollLabel, actions, tags, dial,
+  badge, title, uppercase, subtitle, stats, scrollLabel, actions, tags, dial, aside,
 }: {
   badge: string;
   title: string;
@@ -41,7 +41,10 @@ export function EditorialHero({
   tags?: string[];
   /** Show the instrument dial on the right (desktop); tags then orbit it. */
   dial?: boolean;
+  /** Any other visual for the right-hand column (desktop), instead of the dial. */
+  aside?: ReactNode;
 }) {
+  const split = !!dial || !!aside;
   const ref = useRef<HTMLElement>(null);
   const ready = useVisibleOnce(ref);
   const reduce = useReducedMotion();
@@ -88,8 +91,8 @@ export function EditorialHero({
       </div>
 
       <motion.div style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-        className={`relative z-10 flex-1 w-full max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 ${dial ? "grid lg:grid-cols-12 gap-10 items-center" : "flex flex-col justify-center"}`}>
-       <div className={dial ? "lg:col-span-7 flex flex-col" : "contents"}>
+        className={`relative z-10 flex-1 w-full max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 ${split ? "grid lg:grid-cols-12 gap-10 items-center" : "flex flex-col justify-center"}`}>
+       <div className={split ? "lg:col-span-7 flex flex-col" : "contents"}>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, ease: EASE }}
           className="inline-flex self-start items-center gap-2.5 mb-8 px-3.5 py-1.5 rounded-full"
           style={{ border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.04)", backdropFilter: "blur(8px)" }}>
@@ -98,7 +101,7 @@ export function EditorialHero({
         </motion.div>
 
         <h1 aria-label={title}
-          className={`${dial || uppercase ? "type-h1" : "type-display"} text-white ${uppercase ? "uppercase" : ""}`}>
+          className={`${split || uppercase ? "type-h1" : "type-display"} text-white ${uppercase ? "uppercase" : ""}`}>
           {words.map((w, i) => (
             <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.1em] mr-[0.24em] last:mr-0">
               <motion.span
@@ -141,6 +144,13 @@ export function EditorialHero({
           <div className="hidden lg:block lg:col-span-5">
             <HeroDial tags={tags ?? []} run={ready} />
           </div>
+        )}
+        {!dial && aside && (
+          <motion.div className="hidden lg:block lg:col-span-5"
+            initial={{ opacity: 0, scale: 0.96 }} animate={ready ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 1, delay: 0.5, ease: EASE }}>
+            {aside}
+          </motion.div>
         )}
       </motion.div>
 
