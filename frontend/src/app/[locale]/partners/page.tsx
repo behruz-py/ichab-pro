@@ -13,6 +13,8 @@ type Props = { params: { locale: string } };
 type Loc = Record<string, string>;
 
 const EYEBROW: Loc = { uz: "Hamkorlar", ru: "Партнёры", en: "Partners" };
+const TECH_LABEL: Loc = { uz: "Texnologiya", ru: "Технологии", en: "Technology" };
+const IND_LABEL: Loc = { uz: "Sanoat", ru: "Промышленность", en: "Industry" };
 const K_ALL: Loc = { uz: "Hamkor", ru: "Партнёров", en: "Partners" };
 const K_TECH: Loc = { uz: "Texnologik hamkor", ru: "Технологических", en: "Technology partners" };
 const K_IND: Loc = { uz: "Sanoat hamkori", ru: "Промышленных", en: "Industrial partners" };
@@ -97,14 +99,14 @@ export default async function PartnersPage({ params: { locale } }: Props) {
 
         {technology.length > 0 && (
           <section className="pb-24 sm:pb-32">
-            <SectionHead index={section++} label={tr(EYEBROW)} title={tr(TECH_TITLE)} text={tr(TECH_TEXT)} />
+            <SectionHead index={section++} label={tr(TECH_LABEL)} title={tr(TECH_TITLE)} text={tr(TECH_TEXT)} />
             <TechnologyWall partners={technology} />
           </section>
         )}
 
         {industry.length > 0 && (
           <section className="pb-12">
-            <SectionHead index={section++} label={tr(EYEBROW)} title={tr(IND_TITLE)} text={tr(IND_TEXT)} />
+            <SectionHead index={section++} label={tr(IND_LABEL)} title={tr(IND_TITLE)} text={tr(IND_TEXT)} />
             <IndustryList partners={industry} />
           </section>
         )}
