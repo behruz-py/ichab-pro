@@ -10,7 +10,7 @@ import type { Product, Availability, ProductCategory } from "@/types/api";
 import { SectionLabel } from "@/components/editorial/SectionLabel";
 import { PillLink } from "@/components/editorial/PillLink";
 import { ProductCard } from "@/components/products/ProductCard";
-import { AVAIL_RGB, PRODUCT_PALETTE } from "@/components/products/shared";
+import { AVAIL_RGB, categoryIcon, PRODUCT_PALETTE } from "@/components/products/shared";
 import { ProductGallery } from "../_ProductGallery";
 import { SpecTable } from "../_SpecTable";
 
@@ -144,14 +144,14 @@ export default async function ProductDetailPage({ params: { locale, slug } }: Pr
 
         <div className="grid md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 mb-16 sm:mb-24">
           <div className="md:col-span-6 lg:col-span-7">
-            <ProductGallery images={images} productName={product.name} locale={locale} noImageText={t("no_image")} rgb={rgb} iconName={category?.icon} />
+            <ProductGallery images={images} productName={product.name} locale={locale} rgb={rgb} iconName={categoryIcon(category)} sku={product.sku} categoryName={category?.name} />
           </div>
 
           <div className="md:col-span-6 lg:col-span-5">
             <div className="md:sticky md:top-24 lg:top-28 flex flex-col lg:pt-4">
               <div className="flex flex-wrap items-center gap-3 mb-4 sm:mb-6">
                 {product.sku && (
-                  <span className="font-mono text-sm font-bold px-3 py-1 rounded-lg" style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{product.sku}</span>
+                  <span className="font-display text-sm font-bold px-3 py-1 rounded-lg" style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{product.sku}</span>
                 )}
                 {category && (
                   <span className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: "var(--content-muted)" }}>{category.name}</span>
@@ -233,10 +233,10 @@ export default async function ProductDetailPage({ params: { locale, slug } }: Pr
           <section>
             <SectionLabel index={product.description || specs.length > 0 || table ? 2 : 1} label={RELATED_LABEL[locale] ?? RELATED_LABEL.uz} />
             <h2 className="type-h2 mb-4" style={{ color: "var(--content)" }}>{t("related")}</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} locale={locale} rgb={rgb}
-                  availabilityLabel={t(`availability_${(p.availability ?? "available") as Availability}`)} iconName={category?.icon} />
+                  availabilityLabel={t(`availability_${(p.availability ?? "available") as Availability}`)} iconName={categoryIcon(category)} />
               ))}
             </div>
           </section>

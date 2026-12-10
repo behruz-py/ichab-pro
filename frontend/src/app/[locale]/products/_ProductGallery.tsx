@@ -3,29 +3,28 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Package } from "lucide-react";
 import type { ProductImage } from "@/types/api";
 import { mediaUrl } from "@/lib/utils";
-import { resolveIcon } from "@/components/ui/DynamicIcon";
+import { ProductVisual } from "@/components/products/ProductVisual";
 
 interface Props {
   images: ProductImage[];
   productName: string;
   locale: string;
-  noImageText: string;
   rgb: string;
   iconName?: string | null;
+  sku?: string | null;
+  categoryName?: string | null;
 }
 
 /** Product "stage": the photo floats over a coloured glow with a soft floor
- * shadow; without photos a large category-icon tile takes its place. */
-export function ProductGallery({ images, productName, locale, noImageText, rgb, iconName }: Props) {
+ * shadow; without photos the engineering-drawing artwork takes its place. */
+export function ProductGallery({ images, productName, locale, rgb, iconName, sku, categoryName }: Props) {
   const firstId = (images.find(i => i.is_main) ?? images[0])?.id ?? null;
   const [activeId, setActiveId] = useState<number | null>(firstId);
   const [failed, setFailed] = useState<Set<number>>(new Set());
   const usable = images.filter((i) => !failed.has(i.id));
   const active = usable.find(i => i.id === activeId) ?? usable[0] ?? null;
-  const Icon = resolveIcon(iconName) ?? Package;
 
   const altOf = (img: ProductImage) => ((img[`alt_${locale}` as keyof ProductImage] as string) || img.alt_uz || productName);
 
@@ -53,13 +52,9 @@ export function ProductGallery({ images, productName, locale, noImageText, rgb, 
                 className="object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.28)]" />
             </motion.div>
           ) : (
-            <motion.div key="placeholder" className="absolute inset-0 flex flex-col items-center justify-center gap-6"
+            <motion.div key="placeholder" className="group absolute inset-0"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-[36px] flex items-center justify-center rotate-[-6deg]"
-                style={{ background: `linear-gradient(145deg, rgb(${rgb}), rgba(${rgb},0.6))`, boxShadow: `0 30px 60px rgba(${rgb},0.35), inset 0 1px 0 rgba(255,255,255,0.35)` }}>
-                <Icon size={84} color="#fff" strokeWidth={1.3} />
-              </div>
-              <span className="text-xs uppercase tracking-[0.2em]" style={{ color: "var(--content-muted)" }}>{noImageText}</span>
+              <ProductVisual size="stage" sku={sku} category={categoryName} iconName={iconName} rgb={rgb} />
             </motion.div>
           )}
         </AnimatePresence>

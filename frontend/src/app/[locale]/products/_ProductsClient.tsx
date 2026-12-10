@@ -7,7 +7,7 @@ import { Search, X } from "lucide-react";
 import type { Availability, Product, ProductCategory } from "@/types/api";
 import { EASE } from "@/components/editorial/hooks";
 import { ProductCard } from "@/components/products/ProductCard";
-import { categoryIdOf, PRODUCT_PALETTE } from "@/components/products/shared";
+import { categoryIcon, categoryIdOf, PRODUCT_PALETTE } from "@/components/products/shared";
 
 interface Props {
   products: Product[];
@@ -78,7 +78,7 @@ export function ProductsClient({ products, categories }: Props) {
       </p>
 
       {filtered.length > 0 ? (
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-x-5 gap-y-4">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((p) => {
               const cid = categoryIdOf(p);
@@ -89,7 +89,7 @@ export function ProductsClient({ products, categories }: Props) {
                   initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.5, ease: EASE }}>
                   <ProductCard product={p} locale={locale} rgb={rgb} availabilityLabel={t(`availability_${avail}`)}
-                    iconName={cid != null ? catById.get(cid)?.icon : null} />
+                    iconName={categoryIcon(cid != null ? catById.get(cid) : null)} />
                 </motion.div>
               );
             })}
