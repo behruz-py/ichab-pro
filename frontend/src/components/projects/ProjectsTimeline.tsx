@@ -7,8 +7,8 @@ import { Building2, MapPin, Plus } from "lucide-react";
 import type { Project } from "@/types/api";
 import { mediaUrl } from "@/lib/utils";
 import { EASE } from "@/components/editorial/hooks";
+import { tone } from "@/lib/tones";
 
-const PALETTE = ["245,158,11", "56,189,248", "16,185,129", "139,92,246", "236,72,153", "6,182,212"];
 const MONTHS: Record<string, string[]> = {
   uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
   ru: ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"],
@@ -23,7 +23,7 @@ function monthOf(d: string | null, locale: string) {
   return m === 0 ? null : (MONTHS[locale] ?? MONTHS.uz)[m];
 }
 
-function Row({ p, n, rgb, locale, open, onToggle }: { p: Project; n: number; rgb: string; locale: string; open: boolean; onToggle: () => void }) {
+function Row({ p, n, rgb, locale, open, onToggle, hideClient }: { p: Project; n: number; rgb: string; locale: string; open: boolean; onToggle: () => void; hideClient?: string | null }) {
   const [imgFailed, setImgFailed] = useState(false);
   const img = imgFailed ? null : p.main_image;
   const month = monthOf(p.completed_date, locale);
@@ -33,15 +33,16 @@ function Row({ p, n, rgb, locale, open, onToggle }: { p: Project; n: number; rgb
     <li style={{ borderBottom: "1px solid var(--border)" }}>
       <button type="button" onClick={onToggle} disabled={!expandable} aria-expanded={open}
         className="group w-full text-left grid grid-cols-[auto,1fr,auto] gap-x-5 sm:gap-x-8 py-6 sm:py-7 items-start disabled:cursor-default">
-        <span className="font-mono text-xs font-bold tabular-nums pt-1.5" style={{ color: open ? `rgb(${rgb})` : "var(--content-muted)" }}>
+        <span className="font-display text-sm font-bold tabular-nums pt-1" style={{ color: open ? `rgb(${rgb})` : "var(--content-muted)" }}>
           {String(n).padStart(2, "0")}
         </span>
         <span className="min-w-0">
-          <span className="type-h3 block transition-colors duration-300 group-hover:text-[var(--accent)]"
+          <span className="type-h4 block transition-colors duration-300 group-hover:text-[var(--accent)]"
             style={{ color: "var(--content)" }}>{p.name}</span>
           <span className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 text-sm" style={{ color: "var(--content-secondary)" }}>
-            {month && <span className="font-mono text-xs font-bold uppercase tracking-wide self-center px-2 py-0.5 rounded" style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{month}</span>}
-            {p.client && <span className="inline-flex items-center gap-1.5"><Building2 size={14} />{p.client}</span>}
+            {month && <span className="font-display text-xs font-bold uppercase tracking-wide self-center px-2 py-0.5 rounded" style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{month}</span>}
+            {/* The common client is named once in the page header, not on every row */}
+            {p.client && p.client !== hideClient && <span className="inline-flex items-center gap-1.5"><Building2 size={14} />{p.client}</span>}
             {p.location && <span className="inline-flex items-center gap-1.5"><MapPin size={14} />{p.location}</span>}
           </span>
         </span>
@@ -74,8 +75,8 @@ function Row({ p, n, rgb, locale, open, onToggle }: { p: Project; n: number; rgb
   );
 }
 
-function YearBlock({ year, items, startN, rgb, locale, openId, setOpenId, onVisible }: {
-  year: number; items: Project[]; startN: number; rgb: string; locale: string;
+function YearBlock({ year, items, startN, rgb, locale, openId, setOpenId, onVisible, hideClient }: {
+  year: number; items: Project[]; startN: number; rgb: string; locale: string; hideClient?: string | null;
   openId: number | null; setOpenId: (id: number | null) => void; onVisible: (y: number) => void;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -96,13 +97,13 @@ function YearBlock({ year, items, startN, rgb, locale, openId, setOpenId, onVisi
           </span>
           <h2 className="sr-only">{yr}</h2>
           <p className="mt-3 text-xs uppercase tracking-[0.2em]" style={{ color: "var(--content-muted)" }}>
-            <span className="font-mono font-bold" style={{ color: "var(--content)" }}>{items.length}</span> {UNIT[locale] ?? UNIT.uz}
+            <span className="font-display font-bold" style={{ color: "var(--content)" }}>{items.length}</span> {UNIT[locale] ?? UNIT.uz}
           </p>
         </div>
       </div>
       <ol className="lg:col-span-9">
         {items.map((p, i) => (
-          <Row key={p.id} p={p} n={startN + i} rgb={rgb} locale={locale}
+          <Row key={p.id} p={p} n={startN + i} rgb={rgb} locale={locale} hideClient={hideClient}
             open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} />
         ))}
       </ol>
@@ -112,7 +113,7 @@ function YearBlock({ year, items, startN, rgb, locale, openId, setOpenId, onVisi
 
 /** Projects grouped by completion year, newest first: a sticky year index on
  * top, outline years that fill as they scroll in, and expandable rows. */
-export function ProjectsTimeline({ projects, locale }: { projects: Project[]; locale: string }) {
+export function ProjectsTimeline({ projects, locale, commonClient }: { projects: Project[]; locale: string; commonClient?: string | null }) {
   const groups = useMemo(() => {
     const m = new Map<number, Project[]>();
     for (const p of projects) {
@@ -148,13 +149,13 @@ export function ProjectsTimeline({ projects, locale }: { projects: Project[]; lo
         <div ref={stripRef} className="relative flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {groups.map(({ year, items }, gi) => {
             const on = current === year;
-            const rgb = PALETTE[gi % PALETTE.length];
+            const rgb = tone(gi);
             return (
               <a key={year} href={`#year-${year}`} data-year={year} aria-current={on ? "true" : undefined}
                 className="shrink-0 inline-flex items-baseline gap-1.5 px-4 py-2 rounded-full transition-all duration-300"
-                style={on ? { background: `rgb(${rgb})`, color: "#fff" } : { border: "1px solid var(--border)", color: "var(--content-secondary)" }}>
+                style={on ? { background: `rgb(${rgb})`, color: "#0b1424" } : { border: "1px solid var(--border)", color: "var(--content-secondary)" }}>
                 <span className="font-display font-bold tabular-nums">{year}</span>
-                <span className="font-mono text-xs font-bold opacity-75">{items.length}</span>
+                <span className="font-display text-xs font-bold opacity-75">{items.length}</span>
               </a>
             );
           })}
@@ -164,7 +165,7 @@ export function ProjectsTimeline({ projects, locale }: { projects: Project[]; lo
       {groups.map(({ year, items }, gi) => {
         const start = n + 1; n += items.length;
         return (
-          <YearBlock key={year} year={year} items={items} startN={start} rgb={PALETTE[gi % PALETTE.length]} locale={locale}
+          <YearBlock key={year} year={year} items={items} startN={start} rgb={tone(gi)} locale={locale} hideClient={commonClient}
             openId={openId} setOpenId={setOpenId} onVisible={setCurrent} />
         );
       })}
@@ -172,7 +173,7 @@ export function ProjectsTimeline({ projects, locale }: { projects: Project[]; lo
       {undated.length > 0 && (
         <ol className="py-12" style={{ borderTop: "1px solid var(--border)" }}>
           {undated.map((p, i) => (
-            <Row key={p.id} p={p} n={n + i + 1} rgb={PALETTE[0]} locale={locale} open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} />
+            <Row key={p.id} p={p} n={n + i + 1} rgb={tone(0)} locale={locale} hideClient={commonClient} open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} />
           ))}
         </ol>
       )}
