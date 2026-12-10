@@ -19,6 +19,13 @@ const T = {
   badge:    { uz: "Laboratoriyalar", ru: "Лаборатории", en: "Laboratories" },
   labs:     { uz: "Laboratoriya", ru: "Лабораторий", en: "Laboratories" },
   services: { uz: "Xizmat turi", ru: "Видов услуг", en: "Service lines" },
+  projects: { uz: "Amalga oshirilgan loyiha", ru: "Реализованных проектов", en: "Completed projects" },
+  certs:    { uz: "Akkreditatsiya va ruxsatnoma", ru: "Аккредитаций и допусков", en: "Accreditations & permits" },
+  subtitle: {
+    uz: "Avtomatlashtirish, elektr yuritma, xavfsizlik tizimlari, metrologiya, o'lchov vositalarini ta'mirlash va nostandart uskunalar ishlab chiqarish — bitta markazda oltita yo'nalish.",
+    ru: "Автоматизация, электропривод, системы безопасности, метрология, ремонт средств измерений и производство нестандартного оборудования — шесть направлений в одном центре.",
+    en: "Automation, electric drives, safety systems, metrology, instrument repair and custom equipment manufacturing — six fields under one roof.",
+  },
   cta1:     { uz: "Xizmatlarimiz", ru: "Наши услуги", en: "Our services" },
   cta2:     { uz: "Bog'lanish", ru: "Связаться", en: "Contact us" },
   label:    { uz: "Yo'nalishlar", ru: "Направления", en: "Fields" },
@@ -42,9 +49,11 @@ export default async function DivisionsPage({ params: { locale } }: Props) {
     getTranslations({ locale, namespace: "divisions" }),
     getTranslations({ locale, namespace: "hero" }),
   ]);
-  const [divRes, svcRes] = await Promise.all([
+  const [divRes, svcRes, projRes, certRes] = await Promise.all([
     api.divisions.list(locale).catch(() => null),
     api.services.list(locale).catch(() => null),
+    api.projects.list(locale).catch(() => null),
+    api.certificates.list(locale).catch(() => null),
   ]);
   const divisions = divRes?.results ?? [];
   const services = svcRes?.results ?? [];
@@ -60,13 +69,17 @@ export default async function DivisionsPage({ params: { locale } }: Props) {
   const stats: HeroStat[] = [];
   if (divisions.length) stats.push({ value: divisions.length, label: tr(T.labs, locale), suffix: "" });
   if (services.length) stats.push({ value: services.length, label: tr(T.services, locale), suffix: "" });
+  // Project list is capped server-side, so this one is a lower bound.
+  if (projRes?.count) stats.push({ value: projRes.count, label: tr(T.projects, locale), suffix: "+" });
+  if (certRes?.count) stats.push({ value: certRes.count, label: tr(T.certs, locale), suffix: "" });
 
   return (
     <>
       <EditorialHero
         badge={tr(T.badge, locale)}
         title={t("title")}
-        subtitle={t("subtitle")}
+        subtitle={tr(T.subtitle, locale)}
+        compact
         stats={stats}
         scrollLabel={tHero("scroll_hint")}
         aside={divisions.length >= 3 ? <LabMosaic divisions={divisions} locale={locale} /> : undefined}

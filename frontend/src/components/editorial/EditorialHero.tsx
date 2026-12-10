@@ -29,7 +29,7 @@ const HIGHLIGHT = /avtomat|автомат|automat/i;
 /** Full-viewport dark hero: masked word-by-word headline, mouse-reactive
  * aurora field, and a cardless stats ribbon along the bottom. */
 export function EditorialHero({
-  badge, title, uppercase, subtitle, stats, scrollLabel, actions, tags, dial, aside,
+  badge, title, uppercase, subtitle, stats, scrollLabel, actions, tags, dial, aside, compact,
 }: {
   badge: string;
   title: string;
@@ -43,6 +43,8 @@ export function EditorialHero({
   dial?: boolean;
   /** Any other visual for the right-hand column (desktop), instead of the dial. */
   aside?: ReactNode;
+  /** Shorter hero for listing pages, so the content below shows on the first screen. */
+  compact?: boolean;
 }) {
   const split = !!dial || !!aside;
   const ref = useRef<HTMLElement>(null);
@@ -75,7 +77,7 @@ export function EditorialHero({
         my.set((e.clientY - r.top) / r.height - 0.5);
       }}
       className="relative overflow-hidden flex flex-col"
-      style={{ minHeight: "calc(100svh - 64px)", background: "#040b19" }}
+      style={{ minHeight: compact ? "min(calc(80svh - 64px), 720px)" : "calc(100svh - 64px)", background: "#040b19" }}
     >
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <motion.div className="absolute rounded-full" style={{ x: blobAx, y: blobAy, width: "62vw", height: "62vw", top: "-22vw", right: "-14vw", background: "radial-gradient(circle, rgba(245,158,11,0.32), transparent 62%)", filter: "blur(40px)" }} />

@@ -25,6 +25,14 @@ function Tile({ div, i, locale }: { div: Division; i: number; locale: string }) 
       <span className="absolute left-3 bottom-3 font-display font-bold text-2xl tabular-nums leading-none" style={{ color: `rgb(${c})` }}>
         {String(i + 1).padStart(2, "0")}
       </span>
+      {/* Full official name, revealed on hover/focus (no abbreviations) */}
+      <span className="absolute inset-0 flex items-end p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+        style={{ background: "linear-gradient(to top, rgba(3,8,20,0.96) 0%, rgba(3,8,20,0.88) 60%, rgba(3,8,20,0.55) 100%)" }}>
+        <span className="block text-[13px] leading-snug font-semibold text-white first-letter:uppercase">
+          <span className="block font-display font-bold text-lg mb-1.5" style={{ color: `rgb(${c})` }}>{String(i + 1).padStart(2, "0")}</span>
+          {div.name}
+        </span>
+      </span>
       <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" style={{ background: `rgb(${c})` }} />
     </Link>
   );
