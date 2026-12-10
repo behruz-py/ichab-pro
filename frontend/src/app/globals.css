@@ -67,6 +67,16 @@
   /* near-opaque card surface — for cards that sit ON a decorative gradient
      border (CTA banner), so the border stays an edge, not a fill */
   --card-solid:         linear-gradient(165deg, #FFFFFF 0%, #FDF8EF 100%);
+
+  /* Brand tones — six rgb triples from one warm family (amber → orange →
+     mustard). Use them to tell sibling items apart (lab nodes, service
+     cards, process steps) without leaving the brand: rgba(var(--tone-1),a). */
+  --tone-1: 245, 158, 11;
+  --tone-2: 234, 88, 12;
+  --tone-3: 217, 119, 6;
+  --tone-4: 249, 115, 22;
+  --tone-5: 202, 138, 4;
+  --tone-6: 194, 65, 12;
 }
 
 /* ─── THEME: Aurora Glass (dark cinematic + frosted accents) ─────────────────
@@ -128,6 +138,14 @@
   --grad-warm-a:        #22D3EE;         /* decorative AI-border → cyan/mint */
   --grad-warm-b:        #34D399;
   --card-solid:         linear-gradient(165deg, rgba(10,24,48,0.93) 0%, rgba(7,18,38,0.95) 100%);
+
+  /* Brand tones for this theme: one cool family (sky → cyan → mint). */
+  --tone-1: 56, 189, 248;
+  --tone-2: 34, 211, 238;
+  --tone-3: 52, 211, 153;
+  --tone-4: 96, 165, 250;
+  --tone-5: 45, 212, 191;
+  --tone-6: 129, 140, 248;
 }
 
 /* ─── BASE ───────────────────────────────────────────────────────────────── */

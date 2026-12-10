@@ -4,10 +4,9 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { SectionLabel } from "@/components/editorial/SectionLabel";
 import { EASE } from "@/components/editorial/hooks";
+import { tone } from "@/lib/tones";
 
 type Loc = Record<string, string>;
-// One brand accent for every step (was blue/purple/amber/green).
-const C = "var(--accent-rgb)";
 
 const TITLE: Loc = { uz: "Biz qanday ishlaymiz", ru: "Как мы работаем", en: "How we work" };
 const SUB: Loc = {
@@ -40,7 +39,7 @@ const STEPS: Record<string, { title: string; desc: string }[]> = {
 function Step({ i, title, desc }: { i: number; title: string; desc: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const c = C;
+  const c = tone(i);
   const num = String(i + 1).padStart(2, "0");
   return (
     <div ref={ref} className="relative pt-10">
