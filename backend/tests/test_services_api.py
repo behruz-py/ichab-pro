@@ -43,3 +43,27 @@ class TestServiceListCover:
         s = Service.objects.create(slug="covered", name_uz="Covered", cover_image=_img("cover.gif"))
         ServiceImage.objects.create(service=s, image=_img("gal.gif"), is_main=True)
         assert "cover" in _list_cover(api_client, "covered")
+
+
+@pytest.mark.django_db
+class TestServiceListGallery:
+    """The services page is rendered from the list endpoint, so it must carry the gallery."""
+
+    def _list_images(self, api_client, slug):
+        res = api_client.get("/api/v1/services/")
+        assert res.status_code == 200
+        return next(s["images"] for s in res.data["results"] if s["slug"] == slug)
+
+    def test_empty_gallery_is_empty_list(self, api_client):
+        Service.objects.create(slug="nogal", name_uz="No gallery")
+        assert self._list_images(api_client, "nogal") == []
+
+    def test_gallery_listed_main_first_with_absolute_urls(self, api_client, media_tmp):
+        s = Service.objects.create(slug="withgal", name_uz="With gallery")
+        ServiceImage.objects.create(service=s, image=_img("b.gif"), order=0)
+        ServiceImage.objects.create(service=s, image=_img("a.gif"), is_main=True, order=5)
+        ServiceImage.objects.create(service=s, image=_img("c.gif"), order=1)
+        imgs = self._list_images(api_client, "withgal")
+        assert [i["is_main"] for i in imgs] == [True, False, False]
+        assert [i["order"] for i in imgs] == [5, 0, 1]
+        assert all(i["image"].startswith("http") for i in imgs)

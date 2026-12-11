@@ -3,14 +3,15 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, Check, Cog, FlaskConical } from "lucide-react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Cog, Expand, FlaskConical } from "lucide-react";
 import type { Service } from "@/types/api";
 import { mediaUrl } from "@/lib/utils";
 import { tone } from "@/lib/tones";
 import { resolveIcon } from "@/components/ui/DynamicIcon";
 import { EASE } from "@/components/editorial/hooks";
 import { PillLink } from "@/components/editorial/PillLink";
+import { Lightbox } from "@/components/ui/Lightbox";
 
 type Loc = Record<string, string>;
 const T = {
@@ -21,7 +22,77 @@ const T = {
 const tr = (o: Loc, l: string) => o[l] ?? o.uz;
 
 export const serviceAnchor = (s: Service) => `svc-${s.slug}`;
-const imageOf = (s: Service) => s.cover_image || s.images?.find((i) => i.is_main)?.image || s.images?.[0]?.image || null;
+/** Cover first, then the gallery (API orders it main-first), without duplicates. */
+const imagesOf = (s: Service) =>
+  [...new Set([s.cover_image, ...(s.images ?? []).map((i) => i.image)].filter((x): x is string => !!x))];
+
+/**
+ * Service photos: a stage with a blurred fill behind the photo (so any
+ * aspect ratio looks intentional), prev/next arrows and a counter when there
+ * are several, a thumbnail strip, and a full-screen lightbox on click.
+ * Photos that fail to load drop out.
+ */
+function ServiceGallery({ srcs, name, c }: { srcs: string[]; name: string; c: string }) {
+  const [failed, setFailed] = useState<Set<string>>(new Set());
+  const list = srcs.filter((x) => !failed.has(x));
+  const [active, setActive] = useState(0);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  if (!list.length) return null;
+  const i = Math.min(active, list.length - 1);
+  const cur = mediaUrl(list[i]);
+  const many = list.length > 1;
+  const go = (d: number) => setActive((i + d + list.length) % list.length);
+  const drop = (src: string) => setFailed((f) => new Set(f).add(src));
+
+  return (
+    <motion.div className="mb-8" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.7, ease: EASE }}>
+      <div className="group relative aspect-[16/9] rounded-[24px] overflow-hidden"
+        style={{ background: `radial-gradient(ellipse 60% 60% at 50% 50%, rgba(${c},0.22), transparent 72%), var(--surface-card)`, border: `1px solid rgba(${c},0.2)` }}>
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.div key={cur} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
+            <Image src={cur} alt="" aria-hidden fill sizes="200px" className="object-cover scale-110 blur-2xl opacity-35" />
+            <Image src={cur} alt={`${name} — ${i + 1}`} fill sizes="(max-width:1024px) 100vw, 680px" onError={() => drop(list[i])}
+              className="object-contain p-4 sm:p-6 drop-shadow-[0_24px_28px_rgba(0,0,0,0.25)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]" />
+          </motion.div>
+        </AnimatePresence>
+        <button type="button" onClick={() => setLightbox(i)} aria-label={name}
+          className="absolute inset-0 z-10 cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4" style={{ outlineColor: `rgb(${c})` }} />
+        <span aria-hidden className="absolute top-3 right-3 z-20 flex items-center justify-center w-9 h-9 rounded-full bg-black/45 text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          <Expand size={16} />
+        </span>
+        {many && (
+          <>
+            {([[-1, ChevronLeft, "left-3"], [1, ChevronRight, "right-3"]] as const).map(([d, Icon, pos]) => (
+              <button key={d} type="button" onClick={() => go(d)} aria-label={d < 0 ? "Previous" : "Next"}
+                className={`absolute ${pos} top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-black/45 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity`}>
+                <Icon size={20} />
+              </button>
+            ))}
+            <span className="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full bg-black/50 text-white text-xs font-display font-bold tabular-nums pointer-events-none">
+              {i + 1} / {list.length}
+            </span>
+          </>
+        )}
+      </div>
+
+      {many && (
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {list.map((src, j) => (
+            <button key={src} type="button" onClick={() => setActive(j)} aria-label={`${name} — ${j + 1}`} aria-pressed={j === i}
+              className="relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden transition-all duration-300"
+              style={{ background: "var(--surface-card)", border: j === i ? `2px solid rgb(${c})` : "1px solid var(--border)", opacity: j === i ? 1 : 0.6 }}>
+              <Image src={mediaUrl(src)} alt="" fill sizes="96px" className="object-cover" onError={() => drop(src)} />
+            </button>
+          ))}
+        </div>
+      )}
+
+      <Lightbox items={list.map((src) => ({ src: mediaUrl(src), title: name }))} index={lightbox}
+        onClose={() => setLightbox(null)} onNavigate={(n) => { setLightbox(n); setActive(n); }} />
+    </motion.div>
+  );
+}
 
 /** Big outline numeral that fills with the tone when it scrolls into view. */
 function Numeral({ n, c }: { n: string; c: string }) {
@@ -40,8 +111,7 @@ function Numeral({ n, c }: { n: string; c: string }) {
 function Chapter({ s, i, locale, divisionSlug }: { s: Service; i: number; locale: string; divisionSlug?: string }) {
   const c = tone(i);
   const Icon = resolveIcon(s.icon) ?? Cog;
-  const [imgOk, setImgOk] = useState(true);
-  const img = imgOk ? imageOf(s) : null;
+  const photos = imagesOf(s);
   const n = String(i + 1).padStart(2, "0");
   const items = s.highlights ?? [];
 
@@ -81,17 +151,9 @@ function Chapter({ s, i, locale, divisionSlug }: { s: Service; i: number; locale
         </div>
       </div>
 
-      {/* Right: photo (when there is one) and the checklist */}
+      {/* Right: photos (when there are any) and the checklist */}
       <div className="lg:col-span-7">
-        {img && (
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="group relative aspect-[16/9] rounded-[24px] overflow-hidden mb-8"
-            style={{ background: `radial-gradient(ellipse 60% 60% at 50% 50%, rgba(${c},0.22), transparent 72%), var(--surface-card)`, border: `1px solid rgba(${c},0.2)` }}>
-            <Image src={mediaUrl(img)} alt={s.name} fill sizes="(max-width:1024px) 100vw, 680px" onError={() => setImgOk(false)}
-              className="object-contain p-6 drop-shadow-[0_24px_28px_rgba(0,0,0,0.25)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
-          </motion.div>
-        )}
+        {photos.length > 0 && <ServiceGallery srcs={photos} name={s.name} c={c} />}
         {items.length > 0 && (
           <>
             <p className="type-caption uppercase tracking-[0.18em] font-bold mb-4" style={{ color: "var(--content-muted)" }}>{tr(T.includes, locale)}</p>

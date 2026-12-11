@@ -22,12 +22,15 @@ class ServiceListSerializer(TranslatedSerializerMixin, serializers.ModelSerializ
     cover_image = serializers.SerializerMethodField()
     division_name = serializers.SerializerMethodField()
     highlights = serializers.SerializerMethodField()
+    # The services page is built from this list, so it needs the gallery too
+    # (prefetched in the view, ordered main-first).
+    images = ServiceImageSerializer(many=True, read_only=True)
 
     class Meta:
         model = Service
         fields = (
             "id", "slug", "name", "short_description", "icon",
-            "cover_image", "division", "division_name", "highlights",
+            "cover_image", "images", "division", "division_name", "highlights",
             "price_from", "order", "is_active",
         )
 
