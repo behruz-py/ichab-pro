@@ -740,3 +740,31 @@ html { scroll-behavior: smooth; }
 }
 .group:hover .ken-burns-img { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) { .ken-burns-img { animation: none; } }
+
+/* ─── SERVICE CHECKLIST (services page) ──────────────────────────────────────
+   Each item carries its service tone in --c. On hover (pointer devices only)
+   the item lifts and takes the tone while its siblings dim, so the eye stays
+   on the line being read. No size/weight change, so nothing reflows.      */
+.svc-item {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, background .35s, border-color .35s, opacity .35s;
+}
+.svc-check { background: rgba(var(--c), .15); color: rgb(var(--c)); transition: background .3s, color .3s, transform .3s; }
+.svc-text  { color: var(--content-secondary); transition: color .3s; }
+@media (hover: hover) {
+  .svc-list:has(.svc-item:hover) .svc-item:not(:hover) { opacity: .45; }
+  .svc-list .svc-item:hover {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.025);
+    background: linear-gradient(rgba(var(--c), .09), rgba(var(--c), .09)), var(--surface-card);
+    border-color: rgba(var(--c), .55);
+    box-shadow: 0 16px 36px rgba(var(--c), .20);
+    position: relative; z-index: 1;
+  }
+  .svc-item:hover .svc-check { background: rgb(var(--c)); color: #fff; transform: scale(1.12); }
+  .svc-item:hover .svc-text  { color: var(--content); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-list .svc-item:hover { transform: none; }
+}

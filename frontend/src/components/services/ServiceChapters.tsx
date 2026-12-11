@@ -95,20 +95,19 @@ function Chapter({ s, i, locale, divisionSlug }: { s: Service; i: number; locale
         {items.length > 0 && (
           <>
             <p className="type-caption uppercase tracking-[0.18em] font-bold mb-4" style={{ color: "var(--content-muted)" }}>{tr(T.includes, locale)}</p>
-            <ul className="grid sm:grid-cols-2 gap-3">
+            {/* Hover styling lives in globals.css (.svc-list / .svc-item): the
+                hovered item lifts and takes the service tone, siblings dim. */}
+            <ul className="svc-list grid sm:grid-cols-2 gap-3">
               {items.map((h, j) => (
                 <motion.li key={j}
                   initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-30px" }}
-                  transition={{ duration: 0.5, delay: (j % 6) * 0.05, ease: EASE }}
-                  className="group flex items-start gap-3 rounded-2xl p-4 transition-colors duration-300"
-                  style={{ background: "var(--surface-card)", border: "1px solid var(--border-subtle)" }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = `rgba(${c},0.45)`; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border-subtle)"; }}>
-                  <span className="flex items-center justify-center rounded-lg shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-110"
-                    style={{ width: 22, height: 22, background: `rgba(${c},0.15)` }}>
-                    <Check size={13} strokeWidth={3} style={{ color: `rgb(${c})` }} />
-                  </span>
-                  <span className="type-small first-letter:uppercase" style={{ color: "var(--content)" }}>{h}</span>
+                  transition={{ duration: 0.5, delay: (j % 6) * 0.05, ease: EASE }}>
+                  <div className="svc-item h-full flex items-start gap-3 rounded-2xl p-4" style={{ "--c": c } as React.CSSProperties}>
+                    <span className="svc-check flex items-center justify-center rounded-lg shrink-0 mt-0.5" style={{ width: 22, height: 22 }}>
+                      <Check size={13} strokeWidth={3} />
+                    </span>
+                    <span className="svc-text type-small first-letter:uppercase">{h}</span>
+                  </div>
                 </motion.li>
               ))}
             </ul>
