@@ -48,6 +48,8 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Hide the intro overlay before first paint once this session has seen it. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('ichab-loaded'))document.documentElement.classList.add('ichab-seen')}catch(e){}" }} />
       </head>
       <body className="noise-overlay">
         <a href="#main-content" className="skip-link">

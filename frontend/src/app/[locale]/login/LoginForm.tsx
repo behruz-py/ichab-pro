@@ -95,7 +95,7 @@ export function LoginForm({ locale, next, expired }: { locale: string; next: str
         </div>
 
         <button type="submit" disabled={busy}
-          className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
+          className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-[var(--on-accent)] transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
           style={{ background: "var(--warm-btn)", boxShadow: "0 8px 24px rgba(var(--warm-glow),0.34)" }}>
           {busy && <Loader2 size={17} className="animate-spin" />} {t("submit")}
         </button>

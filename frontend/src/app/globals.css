@@ -16,18 +16,20 @@
 
   --content:            #241C0F;
   --content-secondary:  #6B5D45;
-  --content-muted:      #A5977E;
+  --content-muted:      #7E6F57;   /* 4.5:1 on surface (was 2.7) */
 
-  --accent:             #D97706;
-  --accent-secondary:   #B45309;
+  --accent:             #B45309;   /* text-safe amber, 4.7:1 (was #D97706, 3.0) */
+  --accent-secondary:   #92400E;
   --accent-glow:        rgba(217, 119, 6, 0.30);
   --accent-glow-far:    rgba(217, 119, 6, 0.10);
   --accent-gradient:    linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #EA580C 100%);
 
   /* Warm complementary accent — the "action" signal: CTAs, featured, highlights */
   --warm:               linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
-  --warm-btn:           linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+  --warm-btn:           linear-gradient(135deg, #FBBF24 0%, #F59E0B 45%, #F97316 100%);
   --warm-solid:         #F59E0B;
+  --on-accent:          #1A1206;   /* text on gold buttons: 6.6–11:1 */
+  --on-tone:            #FFFFFF;   /* text on a solid tone fill (tones ≥3:1 vs white) */
   --warm-tint:          rgba(217, 119, 6, 0.12);
 
   --border:             rgba(36, 28, 15, 0.11);
@@ -47,7 +49,7 @@
 
   /* Tokenized accents so the alternate theme can re-skin shared utilities */
   --surface-rgb:        250, 246, 238;
-  --warm-btn-hover:     linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
+  --warm-btn-hover:     linear-gradient(135deg, #FCD34D 0%, #FBBF24 45%, #FB923C 100%);
   --warm-glow:          217, 119, 6;         /* rgb triple for glow shadows (gold) */
   --header-bg:          rgba(255, 255, 255, 0.70);
   --header-bg-scrolled: rgba(255, 255, 255, 0.92);
@@ -71,82 +73,89 @@
   /* Brand tones — six rgb triples from one warm family (amber → orange →
      mustard). Use them to tell sibling items apart (lab nodes, service
      cards, process steps) without leaving the brand: rgba(var(--tone-1),a). */
-  --tone-1: 245, 158, 11;
-  --tone-2: 234, 88, 12;
-  --tone-3: 217, 119, 6;
-  --tone-4: 249, 115, 22;
-  --tone-5: 202, 138, 4;
-  --tone-6: 194, 65, 12;
+  /* spread in lightness as well as hue so neighbours read as different */
+  /* every tone ≥ 3:1 on white (they also colour numerals and labels) */
+  --tone-1: 217, 119, 6;    /* amber        3.2 */
+  --tone-2: 154, 52, 18;    /* rust         7.3 */
+  --tone-3: 180, 83, 9;     /* deep amber   5.0 */
+  --tone-4: 234, 88, 12;    /* orange       3.6 */
+  --tone-5: 161, 98, 7;     /* mustard      4.9 */
+  --tone-6: 194, 65, 12;    /* burnt orange 5.2 */
 }
 
 /* ─── THEME: Aurora Glass (dark cinematic + frosted accents) ─────────────────
    Monochromatic deep-blue scale (#021024 → #C1E8FF) with a luminous
    blue → cyan → mint action gradient. Glassmorphism + glow.                  */
 [data-theme="aurora"] {
-  --surface:            #050E22;
-  --surface-secondary:  #081830;
-  --surface-card:       #0C1E3C;
-  --surface-elevated:   #0E2547;
-  --surface-rgb:        5, 14, 34;
+  /* Dark theme keeps the brand: deep navy with the same gold accent as the
+     light theme (it used to switch to cyan/mint, which read as another
+     company). Body navy is a step lighter than the hero (#040b19) so the
+     dark heroes still stand out from the content below. */
+  --surface:            #0A1730;
+  --surface-secondary:  #0C1B36;
+  --surface-card:       #112849;
+  --surface-elevated:   #13294D;
+  --surface-rgb:        10, 23, 48;
 
-  --content:            #EAF2FF;
-  --content-secondary:  #A8C0E0;
-  --content-muted:      #6B86AE;
+  --content:            #EEF2FA;
+  --content-secondary:  #A9BAD3;
+  --content-muted:      #7F96B8;   /* 5.9:1 */
 
-  --accent:             #38BDF8;
-  --accent-secondary:   #22D3EE;
-  --accent-glow:        rgba(56, 189, 248, 0.40);
-  --accent-glow-far:    rgba(34, 211, 238, 0.16);
-  --accent-gradient:    linear-gradient(135deg, #3B82F6 0%, #22D3EE 52%, #34D399 100%);
+  --accent:             #F59E0B;   /* 8.3:1 on surface */
+  --accent-secondary:   #FBBF24;
+  --accent-glow:        rgba(245, 158, 11, 0.40);
+  --accent-glow-far:    rgba(249, 115, 22, 0.16);
+  --accent-gradient:    linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #F97316 100%);
 
-  /* "action" signal in this theme = luminous cyan → mint (replaces orange) */
-  --warm:               linear-gradient(135deg, #22D3EE 0%, #34D399 100%);
-  --warm-btn:           linear-gradient(135deg, #22D3EE 0%, #2E8BE6 100%);
-  --warm-btn-hover:     linear-gradient(135deg, #38DCF5 0%, #3B82F6 100%);
-  --warm-solid:         #22D3EE;
-  --warm-tint:          rgba(34, 211, 238, 0.16);
-  --warm-glow:          34, 211, 238;
+  --warm:               linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
+  --warm-btn:           linear-gradient(135deg, #FBBF24 0%, #F59E0B 45%, #F97316 100%);
+  --warm-btn-hover:     linear-gradient(135deg, #FCD34D 0%, #FBBF24 45%, #FB923C 100%);
+  --warm-solid:         #F59E0B;
+  --on-accent:          #1A1206;
+  --on-tone:            #1A1206;   /* dark-theme tones are light */
+  --warm-tint:          rgba(245, 158, 11, 0.16);
+  --warm-glow:          245, 158, 11;
 
-  --border:             rgba(193, 232, 255, 0.14);
-  --border-subtle:      rgba(193, 232, 255, 0.08);
+  --border:             rgba(203, 219, 245, 0.14);
+  --border-subtle:      rgba(203, 219, 245, 0.08);
 
   --gradient:
-    radial-gradient(ellipse 70% 55% at 78% -6%, rgba(56,189,248,0.18) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 8% 106%, rgba(52,211,153,0.12) 0%, transparent 50%),
-    radial-gradient(ellipse 90% 80% at 50% 40%, rgba(13,33,68,0.55) 0%, transparent 72%),
-    linear-gradient(180deg, #04122B 0%, #061831 55%, #02101F 100%);
+    radial-gradient(ellipse 70% 55% at 78% -6%, rgba(245,158,11,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 8% 106%, rgba(59,130,246,0.10) 0%, transparent 50%),
+    linear-gradient(180deg, #0B1833 0%, #0A1730 55%, #081329 100%);
 
-  --glass:              rgba(14, 32, 62, 0.55);
-  --glass-border:       rgba(193, 232, 255, 0.12);
+  --glass:              rgba(17, 40, 73, 0.60);
+  --glass-border:       rgba(203, 219, 245, 0.12);
 
-  --card-bg:            linear-gradient(165deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
-  --card-shadow:        0 1px 2px rgba(0,0,0,0.40), 0 18px 44px rgba(2,12,30,0.55), inset 0 1px 0 rgba(255,255,255,0.10);
+  --card-bg:            linear-gradient(165deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+  --card-shadow:        0 1px 2px rgba(0,0,0,0.40), 0 18px 44px rgba(2,8,22,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
 
-  --header-bg:          rgba(8, 20, 42, 0.62);
-  --header-bg-scrolled: rgba(8, 20, 42, 0.88);
-  --header-border:      rgba(56, 189, 248, 0.18);
-  --panel-bg:           rgba(9, 22, 45, 0.92);
-  --panel-border:       rgba(56, 189, 248, 0.20);
-  --brand-gradient:     linear-gradient(120deg, #EAF2FF 0%, #38BDF8 70%, #34D399 130%);
-  --hero-accent-gradient: linear-gradient(135deg, #22D3EE 0%, #34D399 100%);
-  --accent-rgb:         56, 189, 248;    /* sky/cyan */
-  --accent-2-rgb:       34, 211, 238;    /* cyan (shadows/glow) */
-  --surface-2-rgb:      8, 22, 46;       /* section tint (deep navy) */
-  --panel-rgb:          9, 22, 45;       /* raised panel */
-  --footer-bg:          linear-gradient(180deg, #061831 0%, #02101F 100%);
-  --footer-border:      rgba(193, 232, 255, 0.10);
-  --grad-warm-a:        #22D3EE;         /* decorative AI-border → cyan/mint */
-  --grad-warm-b:        #34D399;
-  --card-solid:         linear-gradient(165deg, rgba(10,24,48,0.93) 0%, rgba(7,18,38,0.95) 100%);
+  --header-bg:          rgba(10, 23, 48, 0.62);
+  --header-bg-scrolled: rgba(10, 23, 48, 0.90);
+  --header-border:      rgba(245, 158, 11, 0.16);
+  --panel-bg:           rgba(12, 27, 54, 0.95);
+  --panel-border:       rgba(245, 158, 11, 0.20);
+  --brand-gradient:     linear-gradient(120deg, #EEF2FA 0%, #FBBF24 70%, #F97316 130%);
+  --hero-accent-gradient: linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #F97316 100%);
+  --accent-rgb:         245, 158, 11;
+  --accent-2-rgb:       249, 115, 22;
+  --surface-2-rgb:      12, 27, 54;
+  --panel-rgb:          12, 27, 54;
+  --footer-bg:          linear-gradient(180deg, #0B1833 0%, #071226 100%);
+  --footer-border:      rgba(203, 219, 245, 0.10);
+  --grad-warm-a:        #FBBF24;
+  --grad-warm-b:        #F97316;
+  --card-solid:         linear-gradient(165deg, rgba(17,40,73,0.95) 0%, rgba(12,27,54,0.96) 100%);
 
-  /* Brand tones for this theme: one cool family (sky → cyan → mint). */
-  --tone-1: 56, 189, 248;
-  --tone-2: 34, 211, 238;
-  --tone-3: 52, 211, 153;
-  --tone-4: 96, 165, 250;
-  --tone-5: 45, 212, 191;
-  --tone-6: 129, 140, 248;
+  /* Brand tones on navy: the same warm family, lifted for dark ground. */
+  --tone-1: 251, 191, 36;
+  --tone-2: 249, 115, 22;
+  --tone-3: 245, 158, 11;
+  --tone-4: 253, 186, 116;
+  --tone-5: 234, 179, 8;
+  --tone-6: 251, 146, 60;
 }
+
 
 /* ─── BASE ───────────────────────────────────────────────────────────────── */
 @layer base {
@@ -196,7 +205,7 @@
     background: var(--warm-btn);
     border: 1px solid rgba(var(--warm-glow), 0.45);
     border-radius: 14px;
-    color: #ffffff;
+    color: var(--on-accent);
     font-weight: 600;
     letter-spacing: 0.01em;
     box-shadow: 0 8px 24px rgba(var(--warm-glow), 0.32), inset 0 1px 0 rgba(255,255,255,0.28);
@@ -326,8 +335,8 @@
   z-index: 100;
   padding: 10px 20px;
   border-radius: 0 0 12px 12px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--warm-solid);
+  color: var(--on-accent);
   font-weight: 600;
   font-size: 14px;
   box-shadow: 0 8px 24px rgba(var(--accent-2-rgb),0.28);
@@ -614,16 +623,7 @@ select.form-input option {
 
 /* ─── AURORA GLASS THEME — extras ─────────────────────────────────────────── */
 
-/* Aurora (dark) keeps its own cool cyan→mint sheen — the light theme's
-   version above is gold/amber now, so this override stays necessary. */
-[data-theme="aurora"] .title-sheen {
-  background: linear-gradient(100deg,
-    #38BDF8 0%, #38BDF8 26%, #7DD3FC 44%, #E0F2FE 50%, #7DD3FC 56%, #22D3EE 72%, #34D399 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+/* The dark theme uses the same gold title sheen as the light theme. */
 
 /* Cinematic glowing portal ring behind the hero subject — Aurora only */
 .hero-portal {
@@ -636,8 +636,8 @@ select.form-input option {
 [data-theme="aurora"] .hero-portal {
   opacity: 1;
   background:
-    radial-gradient(circle at center, transparent 56%, rgba(56,189,248,0.28) 60%, rgba(56,189,248,0.06) 66%, transparent 72%);
-  box-shadow: 0 0 120px rgba(56,189,248,0.20), inset 0 0 80px rgba(34,211,238,0.10);
+    radial-gradient(circle at center, transparent 56%, rgba(245,158,11,0.24) 60%, rgba(245,158,11,0.05) 66%, transparent 72%);
+  box-shadow: 0 0 120px rgba(245,158,11,0.16), inset 0 0 80px rgba(249,115,22,0.08);
 }
 
 /* Brighter "frosted spotlight" glass — for the light-frosted accent sections */
@@ -652,14 +652,14 @@ select.form-input option {
 [data-theme="aurora"] .spotlight-glass {
   background: linear-gradient(165deg, rgba(193,232,255,0.16) 0%, rgba(125,160,202,0.06) 100%);
   border-color: rgba(193,232,255,0.22);
-  box-shadow: 0 18px 50px rgba(2,12,30,0.6), inset 0 1px 0 rgba(255,255,255,0.22), 0 0 40px rgba(56,189,248,0.10);
+  box-shadow: 0 18px 50px rgba(2,12,30,0.6), inset 0 1px 0 rgba(255,255,255,0.22), 0 0 40px rgba(245,158,11,0.08);
 }
 
 /* Themed scrollbar + selection for the dark theme */
-[data-theme="aurora"] ::-webkit-scrollbar-track { background: #061831; }
-[data-theme="aurora"] ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.5); }
-[data-theme="aurora"] ::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.8); }
-[data-theme="aurora"] ::selection { background: rgba(56,189,248,0.35); color: #EAF2FF; }
+[data-theme="aurora"] ::-webkit-scrollbar-track { background: #0B1833; }
+[data-theme="aurora"] ::-webkit-scrollbar-thumb { background: rgba(245,158,11,0.5); }
+[data-theme="aurora"] ::-webkit-scrollbar-thumb:hover { background: rgba(245,158,11,0.8); }
+[data-theme="aurora"] ::selection { background: rgba(245,158,11,0.35); color: #EEF2FA; }
 
 /* Dampen the light-tuned noise texture on the dark theme */
 [data-theme="aurora"] .noise-overlay::before { opacity: 0.04; }
@@ -762,9 +762,15 @@ html { scroll-behavior: smooth; }
     box-shadow: 0 16px 36px rgba(var(--c), .20);
     position: relative; z-index: 1;
   }
-  .svc-item:hover .svc-check { background: rgb(var(--c)); color: #fff; transform: scale(1.12); }
+  .svc-item:hover .svc-check { background: rgb(var(--c)); color: var(--on-tone); transform: scale(1.12); }
   .svc-item:hover .svc-text  { color: var(--content); }
 }
 @media (prefers-reduced-motion: reduce) {
   .svc-list .svc-item:hover { transform: none; }
 }
+
+/* Intro overlay is shown once per session (see AppLoader). */
+html.ichab-seen .app-loader { display: none !important; }
+
+/* Embedded map: darkened to sit in the dark theme. */
+[data-theme="aurora"] .contact-map { filter: invert(0.9) hue-rotate(180deg) saturate(0.7) brightness(0.95); }

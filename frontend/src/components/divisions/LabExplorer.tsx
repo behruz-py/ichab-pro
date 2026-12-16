@@ -121,7 +121,7 @@ export function LabExplorer({ divisions, services, locale }: {
                 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.45, ease: EASE }}>
                 <span className="inline-block mb-3 px-2.5 py-1 rounded-md font-display text-xs font-bold uppercase tracking-[0.14em]"
-                  style={{ background: `rgb(${c})`, color: "#0b1424" }}>
+                  style={{ background: `rgb(${c})`, color: "var(--on-tone)" }}>
                   {tr(T.lab, locale)} · {num(active)}
                 </span>
                 <h3 className="type-h3 first-letter:uppercase max-w-2xl">{d.name}</h3>
@@ -167,7 +167,7 @@ export function LabExplorer({ divisions, services, locale }: {
                 <Cover div={div} sizes="(max-width:768px) 100vw, 50vw" priority={i < 2} />
                 <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(3,8,20,0.75), transparent 55%)" }} />
                 <span className="absolute left-4 bottom-4 px-2.5 py-1 rounded-md font-display text-xs font-bold uppercase tracking-[0.14em]"
-                  style={{ background: `rgb(${ci})`, color: "#0b1424" }}>
+                  style={{ background: `rgb(${ci})`, color: "var(--on-tone)" }}>
                   {tr(T.lab, locale)} · {num(i)}
                 </span>
               </Link>

@@ -45,7 +45,7 @@ function Preview({ p, i }: { p: Project; i: number }) {
       )}
       <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(3,8,20,0.92) 0%, rgba(3,8,20,0.35) 45%, transparent 70%)" }} />
       <div className="absolute inset-x-0 bottom-0 p-6 sm:p-9 text-white">
-        {year && <span className="inline-block mb-3 px-2.5 py-1 rounded-md font-display tabular-nums text-xs font-bold" style={{ background: `rgb(${c})`, color: "#06101f" }}>{year}</span>}
+        {year && <span className="inline-block mb-3 px-2.5 py-1 rounded-md font-display tabular-nums text-xs font-bold" style={{ background: `rgb(${c})`, color: "var(--on-tone)" }}>{year}</span>}
         <h3 className="type-h3 max-w-2xl">{p.name}</h3>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-white/75">
           {p.client && <span className="inline-flex items-center gap-1.5"><Building2 size={14} />{p.client}</span>}

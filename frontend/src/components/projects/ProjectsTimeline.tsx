@@ -153,7 +153,7 @@ export function ProjectsTimeline({ projects, locale, commonClient }: { projects:
             return (
               <a key={year} href={`#year-${year}`} data-year={year} aria-current={on ? "true" : undefined}
                 className="shrink-0 inline-flex items-baseline gap-1.5 px-4 py-2 rounded-full transition-all duration-300"
-                style={on ? { background: `rgb(${rgb})`, color: "#0b1424" } : { border: "1px solid var(--border)", color: "var(--content-secondary)" }}>
+                style={on ? { background: `rgb(${rgb})`, color: "var(--on-tone)" } : { border: "1px solid var(--border)", color: "var(--content-secondary)" }}>
                 <span className="font-display font-bold tabular-nums">{year}</span>
                 <span className="font-display text-xs font-bold opacity-75">{items.length}</span>
               </a>

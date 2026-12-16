@@ -82,7 +82,7 @@ export async function Footer() {
 
             <div className="mt-7">
               <p className="text-sm font-medium mb-3 text-content">{tFooter("cta_text")}</p>
-              <Link href={`/${locale}/contact`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
+              <Link href={`/${locale}/contact`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-[var(--on-accent)] transition-transform duration-200 hover:-translate-y-0.5"
                 style={{ background: "var(--warm-btn)", boxShadow: "0 8px 22px rgba(var(--warm-glow),0.32)" }}>
                 {tFooter("cta_btn")} <ArrowRight size={16} />
               </Link>

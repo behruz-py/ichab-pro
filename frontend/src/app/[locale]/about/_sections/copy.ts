@@ -3,7 +3,8 @@ export const tr = (o: Loc, l: string) => o[l] ?? o.uz;
 
 export interface TrustStat { value: number; label: string; suffix?: string }
 
-export const PALETTE = ["56,189,248", "16,185,129", "139,92,246", "245,158,11", "236,72,153", "6,182,212"];
+// Brand tones (theme-aware CSS-variable rgb triples), not a fixed rainbow.
+export { TONES as PALETTE } from "@/lib/tones";
 
 export { EASE } from "@/components/editorial/hooks";
 

@@ -166,11 +166,11 @@ export function ContactForm({ locale, topics }: { locale: string; topics: string
 
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <button type="submit" disabled={status === "loading"}
-              className="group relative isolate inline-flex items-center gap-3 pl-8 pr-2 py-2 rounded-full overflow-hidden font-semibold text-base text-white disabled:opacity-70 transition-shadow duration-500 hover:shadow-[0_18px_50px_rgba(var(--warm-glow),0.5)]"
+              className="group relative isolate inline-flex items-center gap-3 pl-8 pr-2 py-2 rounded-full overflow-hidden font-semibold text-base text-[var(--on-accent)] disabled:opacity-70 transition-shadow duration-500 hover:shadow-[0_18px_50px_rgba(var(--warm-glow),0.5)]"
               style={{ background: "var(--warm-btn)", boxShadow: "0 14px 40px rgba(var(--warm-glow),0.35)" }}>
-              <span aria-hidden className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full -z-10 scale-0 bg-white/15 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[9] motion-reduce:transition-none" />
+              <span aria-hidden className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full -z-10 scale-0 bg-black/10 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[9] motion-reduce:transition-none" />
               <span>{status === "loading" ? t("submitting") : t("submit")}</span>
-              <span className="flex items-center justify-center w-10 h-10 rounded-full bg-white/20">
+              <span className="flex items-center justify-center w-10 h-10 rounded-full bg-black/10">
                 {status === "loading" ? <Loader2 size={18} className="animate-spin" /> : <ArrowUpRight size={18} className="transition-transform duration-500 group-hover:rotate-45" />}
               </span>
             </button>

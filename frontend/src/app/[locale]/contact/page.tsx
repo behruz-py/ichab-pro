@@ -5,6 +5,7 @@ import { locales } from "@/i18n/request";
 import { api } from "@/lib/api-client";
 import { QuickContacts } from "./QuickContacts";
 import { ContactForm } from "./ContactForm";
+import { LocationMap } from "./LocationMap";
 
 type Props = { params: { locale: string } };
 type Loc = Record<string, string>;
@@ -39,7 +40,7 @@ export default async function ContactPage({ params: { locale } }: Props) {
       <div className="absolute inset-x-0 top-0 h-[560px] pointer-events-none" aria-hidden
         style={{ background: "radial-gradient(ellipse 55% 60% at 85% 0%, rgba(var(--accent-rgb),0.12), transparent 70%)" }} />
 
-      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-28">
+      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-20">
         <header className="mb-12 sm:mb-16">
           <h1 className="type-h1" style={{ color: "var(--content)" }}>
             {t("title")}
@@ -73,6 +74,8 @@ export default async function ContactPage({ params: { locale } }: Props) {
             <ContactForm locale={locale} topics={topics} />
           </div>
         </section>
+
+        <LocationMap locale={locale} address={tf("address")} hours={tf("hours_value")} />
       </div>
     </div>
   );

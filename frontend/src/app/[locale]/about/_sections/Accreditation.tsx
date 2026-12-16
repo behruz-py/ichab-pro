@@ -1,5 +1,6 @@
 "use client";
 
+import { tone } from "@/lib/tones";
 import { useId } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -55,7 +56,7 @@ export function Accreditation({ index, locale, certificates }: { index: number; 
           <ul style={{ borderTop: "1px solid var(--border)" }}>
             {certificates.map((c, i) => {
               const Icon = c.is_international ? Award : ShieldCheck;
-              const rgb = c.is_international ? "56,189,248" : "16,185,129";
+              const rgb = tone(i);
               return (
                 <motion.li key={c.id}
                   initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-60px" }}

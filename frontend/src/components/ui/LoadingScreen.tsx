@@ -26,7 +26,7 @@ export function LoadingScreen({ onComplete }: Props) {
   const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
-    const duration = 1800;
+    const duration = 900;
     const start = performance.now();
     const tick = (now: number) => {
       const elapsed = Math.min((now - start) / duration, 1);
@@ -38,7 +38,7 @@ export function LoadingScreen({ onComplete }: Props) {
         setTimeout(() => {
           setVisible(false);
           setTimeout(() => onComplete?.(), 400);
-        }, 300);
+        }, 150);
       }
     };
     requestAnimationFrame(tick);
@@ -52,7 +52,7 @@ export function LoadingScreen({ onComplete }: Props) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.04 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
+          className="app-loader fixed inset-0 z-[9999] flex flex-col items-center justify-center"
           style={{ background: "var(--gradient)", backgroundAttachment: "fixed" }}
           aria-label="Yuklanmoqda"
         >

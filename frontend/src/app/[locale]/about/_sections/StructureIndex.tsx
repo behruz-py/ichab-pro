@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Factory, FlaskConical, Cpu, Gauge, Activity, Cog, Zap, type LucideIcon } from "lucide-react";
 import type { Division } from "@/types/api";
-import { DEPT_CODE, EASE, PALETTE, structureSub, T, tr } from "./copy";
+import { EASE, PALETTE, structureSub, T, tr } from "./copy";
 import { SectionLabel } from "@/components/editorial/SectionLabel";
 
 const ICONS: LucideIcon[] = [FlaskConical, Cpu, Gauge, Activity, Cog, Zap];
@@ -36,7 +36,6 @@ export function StructureIndex({ index, locale, divisions }: { index: number; lo
       <div className="relative" onMouseLeave={() => setActive(null)} style={{ borderTop: "1px solid var(--border)" }}>
         {divisions.map((div, i) => {
           const rgb = PALETTE[i % PALETTE.length];
-          const code = DEPT_CODE[div.slug];
           const isActive = active === i;
           const Icon = ICONS[i % ICONS.length];
           return (
@@ -47,34 +46,23 @@ export function StructureIndex({ index, locale, divisions }: { index: number; lo
                 href={`/${locale}/divisions/${div.slug}`}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className="group relative grid grid-cols-[auto,1fr,auto] lg:grid-cols-[48px,56px,150px,1fr,auto] items-center gap-x-5 lg:gap-x-8 gap-y-2 py-6 sm:py-7 px-2 sm:px-4 overflow-hidden"
+                className="group relative grid grid-cols-[auto,1fr,auto] lg:grid-cols-[48px,56px,1fr,auto] items-center gap-x-5 lg:gap-x-8 gap-y-2 py-6 sm:py-7 px-2 sm:px-4 overflow-hidden"
                 style={{ borderBottom: "1px solid var(--border)", "--c": rgb } as CSSProperties}
               >
                 {/* Color wipe + edge bar */}
                 <span className="absolute inset-0 origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] bg-[rgba(var(--c),0.08)]" aria-hidden />
                 <span className="absolute left-0 inset-y-0 w-[3px] origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-500 bg-[rgb(var(--c))]" aria-hidden />
 
-                <span className="relative font-mono text-sm font-bold tabular-nums transition-colors duration-300"
+                <span className="relative font-display text-sm font-bold tabular-nums transition-colors duration-300"
                   style={{ color: isActive ? `rgb(${rgb})` : "var(--content-muted)" }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
                 <span className="relative hidden lg:flex items-center justify-center w-12 h-12 rounded-xl border border-[rgba(var(--c),0.3)] bg-[rgba(var(--c),0.12)] transition-colors duration-500 group-hover:bg-[rgb(var(--c))] group-focus-visible:bg-[rgb(var(--c))]" aria-hidden>
-                  <Icon size={21} className="transition-colors duration-500 text-[rgb(var(--c))] group-hover:text-white group-focus-visible:text-white" strokeWidth={1.7} />
-                </span>
-
-                <span className="relative hidden lg:block">
-                  {code && (
-                    <span className="inline-block font-mono text-xs font-bold tracking-wide px-2.5 py-1 rounded-md"
-                      style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{code}</span>
-                  )}
+                  <Icon size={21} className="transition-colors duration-500 text-[rgb(var(--c))] group-hover:text-[var(--on-tone)] group-focus-visible:text-[var(--on-tone)]" strokeWidth={1.7} />
                 </span>
 
                 <span className="relative min-w-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
-                  {code && (
-                    <span className="lg:hidden inline-block mb-1.5 font-mono text-xs font-bold tracking-wide px-2 py-0.5 rounded"
-                      style={{ color: `rgb(${rgb})`, background: `rgba(${rgb},0.12)` }}>{code}</span>
-                  )}
                   <span className="type-h3 block first-letter:uppercase"
                     style={{ color: "var(--content)" }}>{div.name}</span>
                   {div.short_description && (
@@ -84,7 +72,7 @@ export function StructureIndex({ index, locale, divisions }: { index: number; lo
 
                 <span className="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full border transition-all duration-500 group-hover:rotate-45 group-hover:bg-[rgb(var(--c))] group-hover:border-transparent"
                   style={{ borderColor: "var(--border)" }}>
-                  <ArrowUpRight size={18} className="transition-colors duration-300 group-hover:text-white" style={{ color: isActive ? undefined : "var(--content-secondary)" }} />
+                  <ArrowUpRight size={18} className="transition-colors duration-300 group-hover:text-[var(--on-tone)]" style={{ color: isActive ? undefined : "var(--content-secondary)" }} />
                 </span>
               </Link>
             </motion.div>

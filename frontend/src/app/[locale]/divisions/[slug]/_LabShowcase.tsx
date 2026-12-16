@@ -221,7 +221,7 @@ export function LabShowcase({ lab, locale, index, prev, next }: {
           </Link>
           <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
             className="inline-block mb-5 px-3 py-1.5 rounded-md font-display text-xs font-bold uppercase tracking-[0.16em]"
-            style={{ background: `rgb(${c})`, color: "#0b1424" }}>
+            style={{ background: `rgb(${c})`, color: "var(--on-tone)" }}>
             {tr(T.lab, locale)} · {num(index)}
           </motion.span>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
@@ -314,7 +314,7 @@ export function LabShowcase({ lab, locale, index, prev, next }: {
                     </div>
                   ))}
                 </dl>
-                <Link href={`/${locale}/contact`} className="group mt-6 flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm text-white transition-transform duration-200 hover:-translate-y-0.5"
+                <Link href={`/${locale}/contact`} className="group mt-6 flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm text-[var(--on-accent)] transition-transform duration-200 hover:-translate-y-0.5"
                   style={{ background: "var(--warm-btn)", boxShadow: "0 8px 28px rgba(var(--warm-glow),0.32)" }}>
                   {tr(T.cta, locale)} <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
                 </Link>

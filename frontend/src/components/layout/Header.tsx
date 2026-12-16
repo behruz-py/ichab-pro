@@ -282,7 +282,6 @@ export function Header() {
 
             {/* ── Right controls ────────────────────────────────────────── */}
             <div className="flex items-center gap-2 flex-shrink-0">
-              <StaffLoginButton locale={locale} className="hidden sm:flex" />
               <ThemeSwitcher className="hidden sm:flex" />
               <div className="hidden sm:block">
                 <LangSwitcher />
@@ -295,7 +294,7 @@ export function Header() {
                 style={{
                   background: "var(--warm-btn)",
                   border:     "1px solid rgba(var(--warm-glow),0.45)",
-                  color:      "#fff",
+                  color:      "var(--on-accent)",
                 }}
               >
                 {CTA_LABEL[locale] ?? CTA_LABEL.uz}
@@ -448,7 +447,7 @@ export function Header() {
                 </div>
                 <Link
                   href={`/${locale}/contact`}
-                  className="flex items-center justify-center w-full py-2.5 rounded-xl text-sm font-semibold text-white"
+                  className="flex items-center justify-center w-full py-2.5 rounded-xl text-sm font-semibold text-[var(--on-accent)]"
                   style={{ background: "var(--warm-btn)", boxShadow: "0 4px 16px rgba(var(--warm-glow),0.34)" }}
                 >
                   {CTA_LABEL[locale] ?? CTA_LABEL.uz}
