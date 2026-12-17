@@ -12,6 +12,7 @@ import { resolveIcon } from "@/components/ui/DynamicIcon";
 import { EASE } from "@/components/editorial/hooks";
 import { PillLink } from "@/components/editorial/PillLink";
 import { Lightbox } from "@/components/ui/Lightbox";
+import { ServiceNav } from "./ServiceNav";
 
 type Loc = Record<string, string>;
 const T = {
@@ -116,7 +117,7 @@ function Chapter({ s, i, locale, divisionSlug }: { s: Service; i: number; locale
   const items = s.highlights ?? [];
 
   return (
-    <article id={serviceAnchor(s)} className="scroll-mt-28 grid lg:grid-cols-12 gap-10 lg:gap-14 section" style={{ borderTop: "1px solid var(--border)" }}>
+    <article id={serviceAnchor(s)} className="scroll-mt-36 min-[1400px]:scroll-mt-24 grid lg:grid-cols-12 gap-10 lg:gap-14 section" style={{ borderTop: "1px solid var(--border)" }}>
       {/* Left: identity, sticky while the checklist scrolls */}
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
@@ -188,8 +189,10 @@ function Chapter({ s, i, locale, divisionSlug }: { s: Service; i: number; locale
 export function ServiceChapters({ services, locale, divisionSlugs }: {
   services: Service[]; locale: string; divisionSlugs: Record<number, string>;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
   return (
-    <div>
+    <div ref={ref}>
+      <ServiceNav services={services} containerRef={ref} />
       {services.map((s, i) => (
         <Chapter key={s.id} s={s} i={i} locale={locale} divisionSlug={s.division != null ? divisionSlugs[s.division] : undefined} />
       ))}
