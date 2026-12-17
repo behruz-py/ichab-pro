@@ -58,7 +58,7 @@ export async function Footer() {
   );
 
   return (
-    <footer className="relative mt-20 overflow-hidden" style={{ background: "var(--footer-bg)", borderTop: "1px solid var(--footer-border)" }}>
+    <footer className="site-footer relative mt-20 overflow-hidden" style={{ background: "var(--footer-bg)", borderTop: "1px solid var(--footer-border)" }}>
       {/* Top gradient line */}
       <div className="absolute top-0 inset-x-0 h-px" style={{ background: "linear-gradient(90deg, transparent 0%, rgba(var(--accent-rgb),0.45) 30%, rgba(var(--accent-rgb),0.65) 50%, rgba(var(--accent-rgb),0.45) 70%, transparent 100%)" }} />
       {/* Background orb */}

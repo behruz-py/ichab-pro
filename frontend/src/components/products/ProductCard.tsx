@@ -41,9 +41,9 @@ export function ProductCard({
   return (
     <Link href={`/${locale}/products/${product.slug}`} onPointerMove={onMove} onPointerLeave={onLeave}
       className="group relative flex h-full flex-col rounded-[24px] p-3 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
-      style={{ background: "var(--surface-card)", border: `1px solid rgba(${rgb},0.18)`, boxShadow: "var(--card-shadow)" }}>
+      style={{ background: "var(--surface-card)", border: "1px solid var(--border-subtle)", boxShadow: "var(--card-shadow)" }}>
       <div ref={frame} className="relative aspect-[4/3] rounded-[18px] overflow-hidden transition-transform duration-300 ease-out will-change-transform"
-        style={{ background: `rgba(${rgb},0.05)` }}>
+        style={{ background: "var(--surface)" }}>
         {img ? (
           <>
             <div className="absolute inset-0" aria-hidden
